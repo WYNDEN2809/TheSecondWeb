@@ -1,0 +1,1020 @@
+\chapter{THIẾT KẾ WEBSITE}
+
+\section{Bố cục tổng thể của Website}
+
+TheSecond được thiết kế là một trang web thương mại điện tử chuyên mua bán các thiết bị điện tử đã qua sử dụng như điện thoại, laptop, máy tính bảng, đồng hồ thông minh, tai nghe, loa Bluetooth, máy ảnh\dots{} Trang web gồm hai phân hệ: phân hệ dành cho người dùng và phân hệ quản trị (Admin Panel).
+
+Phân hệ người dùng bao gồm 7 trang liên quan đến nhau: đăng nhập/đăng ký, trang chủ, danh sách sản phẩm, chi tiết sản phẩm, giỏ hàng, thanh toán và tài khoản cá nhân. Phân hệ quản trị bao gồm trang đăng nhập quản trị và 6 trang chức năng: dashboard, quản lý sản phẩm, quản lý danh mục, quản lý đơn hàng, quản lý khách hàng và thống kê.
+
+Các trang phía người dùng được xây dựng từ những thành phần dùng chung như:
+
+Thanh điều hướng (nav-bar): Trang chủ, Sản phẩm, Giỏ hàng (kèm số lượng sản phẩm trong giỏ).
+
+\begin{itemize}
+    \item Logo của trang web.
+    \item Thanh tìm kiếm.
+    \item Banner (ở trang chủ).
+    \item Card: thẻ danh mục và thẻ sản phẩm.
+    \item Form: đăng nhập, đăng ký, thông tin giao hàng, hồ sơ cá nhân.
+    \item Modal: các hộp thoại thông báo và xác nhận.
+    \item Footer.
+\end{itemize}
+
+Màu sắc của phân hệ người dùng được lựa chọn gồm xanh chàm (indigo), xanh navy đậm và trắng, trên nền xám xanh rất nhạt. Các nút hành động chính như ``Mua ngay'', ``Tiến hành thanh toán'' dùng màu xanh chàm nổi bật để người dùng dễ nhận ra thao tác quan trọng. Phân hệ quản trị dùng thanh menu xanh navy, màu chính xanh dương cùng các màu trạng thái: xanh lá cho trạng thái hoàn tất, vàng cam cho trạng thái đang chờ và đỏ cho trạng thái bị khóa hoặc bị hủy. Toàn bộ trang dùng phông chữ Inter không chân, dễ đọc, và có điều chỉnh bố cục để hiển thị tốt trên nhiều kích thước màn hình.
+
+Trang web cũng được thiết kế các hiệu ứng cơ bản khi người dùng thực hiện thao tác: thẻ sản phẩm và thẻ danh mục nhô lên kèm đổ bóng khi rê chuột; ảnh sản phẩm ở trang chi tiết phóng to nhẹ; biểu tượng trên banner chuyển động lên xuống; các hộp thoại hiện ra mờ dần; menu tài khoản xổ xuống khi rê chuột vào ảnh đại diện; nút hiện/ẩn mật khẩu ở các ô nhập mật khẩu.
+
+\subsection{Trang chủ}
+
+Trang chủ là trang đầu tiên được hiển thị khi người dùng truy cập vào TheSecond, không yêu cầu đăng nhập. Đây là nơi tổng quát các nhóm sản phẩm, banner và những sản phẩm mới đăng bán. Đầu trang là khu vực header gồm logo, ô tìm kiếm và các nút ``Đăng nhập'', ``Hồ sơ của tôi''; sau khi đăng nhập, khu vực này hiển thị ảnh đại diện và tên của người dùng. Bên dưới là thanh điều hướng gồm ``Trang chủ'', ``Sản phẩm'' và ``Giỏ hàng'' có kèm số lượng sản phẩm hiện có trong giỏ.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{hinh_3_1_header_guest.png}
+    \caption{Giao diện thanh header khi khách hàng chưa đăng nhập}
+    \label{fig:header_guest}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{hinh_3_2_header_user.png}
+    \caption{Giao diện thanh header khi khách hàng đã đăng nhập}
+    \label{fig:header_user}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{hinh_3_3_code_header_login.png}
+    \caption{Đoạn code giao diện user kiểm tra login}
+    \label{fig:code_header_login}
+\end{figure}
+
+Đoạn mã để hiển thị giao diện theo trạng thái đăng nhập:
+
+\begin{itemize}
+    \item Đã đăng nhập: Hiển thị tên và avatar của người dùng. Nếu chưa có avatar thì dùng icon mặc định. Nhấn vào sẽ chuyển đến \code{profile.php}.
+    \item Chưa đăng nhập: Hiển thị nút ``Đăng nhập'' dẫn đến \code{auth.html}. Khi nhấn ``Hồ sơ của tôi'', hệ thống sẽ thông báo yêu cầu đăng nhập.
+    \item Bảo mật: Dữ liệu hiển thị được xử lý bằng \code{htmlspecialchars()} để hạn chế XSS.
+    \item Cú pháp: Sử dụng \code{if/else/endif} để kiểm tra trạng thái đăng nhập và hiển thị nội dung phù hợp.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{hinh_3_4_home.png}
+    \caption{Giao diện trang chủ của website The Second}
+    \label{fig:home}
+\end{figure}
+
+Phần banner giới thiệu về website và các chính sách ưu đãi. Ngay bên dưới là mục ``Danh mục nổi bật'' gồm các danh mục nổi bật, giúp thu hút khách hàng quan tâm sản phẩm.
+
+Tiếp theo là mục ``Sản phẩm nổi bật'', hiển thị tối đa 12 sản phẩm mới nhất đang được bán dưới dạng lưới thẻ. Mỗi thẻ sản phẩm gồm hình ảnh, tên danh mục, tên sản phẩm, tình trạng máy, giá bán và nút ``Xem chi tiết''. Ở góc phải của mục lọc giúp khách dễ tìm sản phẩm. Cuối mục là liên kết ``Xem thêm sản phẩm'' dẫn đến trang danh sách đầy đủ.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{hinh_3_5_featured_products.png}
+    \caption{Giao diện phần sản phẩm nổi bật}
+    \label{fig:featured_products}
+\end{figure}
+
+\subsection{Trang danh sách sản phẩm}
+
+Trang ``Sản phẩm'' là nơi người dùng xem toàn bộ các thiết bị đang được bán, và cũng chính là nơi hiển thị kết quả khi người dùng nhập từ khóa vào ô tìm kiếm. Đầu trang có tiêu đề ``Tất cả sản phẩm'', dòng thông báo số sản phẩm tìm thấy và ô chọn cách sắp xếp: Mới nhất, Giá thấp đến cao, Giá cao đến thấp.
+
+Bên trái là thanh bộ lọc gồm hai nhóm: Danh mục (điện thoại, laptop, tablet, đồng hồ thông minh, tai nghe, phụ kiện, máy ảnh, loa Bluetooth, bàn phím - chuột, màn hình máy tính, kèm số lượng sản phẩm của từng danh mục) và Tình trạng (Like New, Excellent, Good, Fair, Poor). Bên phải là lưới các thẻ sản phẩm tương tự trang chủ. Danh sách được chia trang, mỗi trang 12 sản phẩm, có nút chuyển trang trước/sau cùng các số trang ở cuối; khi không có sản phẩm nào phù hợp, trang sẽ hiển thị thông báo ``Không tìm thấy sản phẩm''.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{hinh_3_6_product_list.png}
+    \caption{Giao diện trang danh sách sản phẩm với bộ lọc và phân trang}
+    \label{fig:product_list}
+\end{figure}
+
+\subsection{Trang chi tiết sản phẩm}
+
+Khi người dùng đã tìm được sản phẩm mình cần, việc nhấn vào thẻ sản phẩm hoặc nút ``Xem chi tiết'' sẽ dẫn đến trang chi tiết. Trang này được thiết kế để người mua nắm được đầy đủ thông tin về tình trạng thiết bị trước khi quyết định mua, bên trên có đường dẫn (breadcrumb) dạng ``Trang chủ / Danh mục / Tên sản phẩm'' để người dùng biết mình đang ở đâu và có thể quay lại nhanh.
+
+\textbf{Khu vực thông tin sản phẩm:}
+
+Bên trái là hình ảnh sản phẩm đặt trong khung lớn, bên phải là tên sản phẩm kèm mức ngoại hình, giá bán (nếu sản phẩm có giá gốc cao hơn thì hiển thị thêm nhãn phần trăm giảm giá), khối chính sách bán hàng (chính hãng, ship COD toàn quốc, bao test 1 tuần, miễn phí vận chuyển nội thành cho hóa đơn trên 1.000.000 đồng và thời hạn bảo hành), tình trạng tồn kho và hai nút ``Thêm giỏ hàng'', ``Mua ngay''. Khi sản phẩm hết hàng thì hai nút này sẽ bị vô hiệu hóa.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_7_product_detail_info.png}
+    \caption{Khu vực thông tin sản phẩm ở trang chi tiết}
+    \label{fig:product_detail_info}
+\end{figure}
+
+\textbf{Các tab mô tả, thông số kỹ thuật và đánh giá:}
+
+Phía dưới khu vực thông tin là ba tab: ``Mô tả sản phẩm'', ``Thông số kỹ thuật'' và ``Đánh giá''. Tab thông số hiển thị dạng bảng các cặp tên -- giá trị như dung lượng, RAM, chip, màn hình, kèm mã SKU của sản phẩm. Tab đánh giá cho biết điểm trung bình, số lượt đánh giá và danh sách nhận xét của người mua; người dùng đã đăng nhập sẽ thấy thêm biểu mẫu để chọn số sao và nhập nhận xét, còn người dùng chưa đăng nhập sẽ được nhắc đăng nhập trước.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{hinh_3_8_tab_desc.png}\\[6pt]
+    \includegraphics[width=0.92\textwidth]{hinh_3_8_tab_specs.png}\\[6pt]
+    \includegraphics[width=0.92\textwidth]{hinh_3_8_tab_reviews.png}
+    \caption{Các tab Mô tả sản phẩm, Thông số kỹ thuật và đánh giá}
+    \label{fig:product_tabs}
+\end{figure}
+
+\textbf{Các hộp thoại xác nhận:}
+
+Khi nhấn ``Thêm giỏ hàng'' hoặc ``Mua ngay'' mà chưa đăng nhập, trang hiển thị hộp thoại ``Yêu cầu đăng nhập'' với hai lựa chọn ``Để sau'' và ``Đăng nhập ngay''. Nếu đã đăng nhập, thao tác thêm vào giỏ sẽ hiện hộp thoại ``Đã thêm vào giỏ hàng!'' kèm hình và giá sản phẩm, còn thao tác ``Mua ngay'' hiện hộp thoại ``Xác nhận mua hàng'' để chọn số lượng rồi chuyển sang bước thanh toán.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{hinh_3_9_modal_cart.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{hinh_3_9_modal_buy.png}
+    \end{minipage}
+    \caption{Hộp thoại đã thêm vào giỏ hàng và xác nhận mua hàng}
+    \label{fig:modals_cart_buy}
+\end{figure}
+
+\subsection{Trang giỏ hàng và thanh toán}
+
+\textbf{Giỏ hàng:}
+
+Trang giỏ hàng chỉ dành cho người dùng đã đăng nhập. Mỗi sản phẩm trong giỏ được hiển thị trên một dòng gồm hình ảnh, tên, giá, cụm nút tăng/giảm số lượng và nút xóa; bên phải là khung ``Tóm tắt đơn hàng'' gồm tạm tính, phí vận chuyển, tổng thanh toán và nút ``Tiến hành thanh toán''. Trường hợp giỏ trống, trang hiển thị thông báo ``Giỏ hàng đang trống'' cùng nút ``Tiếp tục mua sắm''.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_10_cart.png}
+    \caption{Giao diện trong giỏ hàng}
+    \label{fig:cart}
+\end{figure}
+
+\textbf{Thanh toán:}
+
+Trang thanh toán có thanh tiến trình gồm ba bước: Giỏ hàng, Thanh toán, Hoàn tất. Cột bên trái gồm hai phần:
+
+\begin{itemize}
+    \item \textbf{Thông tin giao hàng:} họ và tên người nhận, số điện thoại, địa chỉ chi tiết; các ô này được điền sẵn từ địa chỉ mặc định của người dùng nếu đã có.
+    \item \textbf{Phương thức thanh toán:} thanh toán khi nhận hàng (COD) hoặc chuyển khoản ngân hàng. Khi chọn chuyển khoản, trang hiển thị khung thông tin ngân hàng, số tài khoản, chủ tài khoản, số tiền và nội dung chuyển khoản, kèm nút sao chép nhanh.
+\end{itemize}
+
+Cột bên phải là tóm tắt đơn hàng gồm danh sách sản phẩm, tạm tính, phí vận chuyển, tổng thanh toán và nút ``Hoàn tất đặt hàng''.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{hinh_3_11_checkout_cod.png}\\[8pt]
+    \includegraphics[width=0.68\textwidth]{hinh_3_11_checkout_bank.png}
+    \caption{Giao diện thanh toán với hai phương thức COD và chuyển khoản}
+    \label{fig:checkout}
+\end{figure}
+
+\subsection{Trang đăng nhập/đăng ký}
+
+TheSecond cho phép người dùng tạo tài khoản và đăng nhập để có thể mua hàng, lưu giỏ hàng và theo dõi đơn hàng của mình. Trang được thiết kế đơn giản, chỉ gồm một khung nhập liệu ở giữa; người dùng có thể chuyển qua lại giữa các biểu mẫu đăng nhập, đăng ký và quên mật khẩu mà không cần tải lại trang.
+
+\textbf{Trang đăng nhập:}
+
+\begin{itemize}
+    \item \textbf{Email truy cập:} người dùng nhập email đã đăng ký.
+    \item \textbf{Mật khẩu:} người dùng nhập mật khẩu (tối thiểu 6 ký tự), có nút hiện/ẩn mật khẩu.
+    \item \textbf{Quên mật khẩu?:} dẫn đến biểu mẫu khôi phục mật khẩu.
+    \item \textbf{Đăng nhập:} nút xác thực và đăng nhập vào hệ thống.
+    \item \textbf{Đăng ký ngay:} nếu chưa có tài khoản, người dùng chuyển sang biểu mẫu đăng ký.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_12_login.png}
+    \caption{Biểu mẫu đăng nhập}
+    \label{fig:login_form}
+\end{figure}
+
+\textbf{Trang đăng ký:}
+
+\begin{itemize}
+    \item \textbf{Họ và tên:} người dùng nhập tên của mình.
+    \item \textbf{Email:} email dùng để đăng nhập, mỗi email chỉ được đăng ký một tài khoản.
+    \item \textbf{Mật khẩu:} mật khẩu tối thiểu 6 ký tự, có nút hiện/ẩn.
+    \item \textbf{Tạo tài khoản:} nút tiến hành đăng ký.
+    \item \textbf{Đăng nhập ngay:} nếu đã có tài khoản, người dùng quay lại biểu mẫu đăng nhập.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_13_register.png}
+    \caption{Biểu mẫu đăng ký}
+    \label{fig:register_form}
+\end{figure}
+
+\textbf{Quên mật khẩu:}
+
+Biểu mẫu này gồm hai bước: nhập địa chỉ email để nhận mã OTP, sau đó nhập mã OTP 6 chữ số cùng mật khẩu mới và xác nhận mật khẩu mới. Hiện tại, chức năng này mới được xây dựng ở mức giao diện minh họa, chưa gửi email thật.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_14_forgot_password.png}
+    \caption{Biểu mẫu khôi phục và đặt lại mật khẩu}
+    \label{fig:forgot_password}
+\end{figure}
+
+\subsection{Trang tài khoản cá nhân}
+
+Trang tài khoản cá nhân tập hợp các thông tin liên quan đến người dùng. Phần đầu trang là thẻ hồ sơ gồm ảnh đại diện (hoặc chữ cái đầu của tên nếu chưa có ảnh), họ tên, email, số đơn hàng đã hoàn thành, tổng chi tiêu và nút ``Đăng xuất'' -- nút này luôn hiện hộp thoại xác nhận trước để tránh bấm nhầm. Người dùng chuyển giữa các mục thông qua menu xổ xuống ở ảnh đại diện trên header:
+
+\begin{itemize}
+    \item \textbf{Thông tin của bạn:} hiển thị họ tên, email, số điện thoại, ngày sinh, địa chỉ và ngày tham gia; nút ``Chỉnh sửa hồ sơ'' chuyển các dòng thông tin thành ô nhập để cập nhật, kèm nút ``Lưu'' và ``Hủy''.
+    \item \textbf{Giỏ hàng:} danh sách nhanh các sản phẩm đang có trong giỏ và tổng tiền.
+    \item \textbf{Đơn mua:} danh sách đơn hàng gồm mã đơn, số sản phẩm, ngày đặt, tổng tiền và nhãn trạng thái theo màu (Chờ xác nhận, Đã xác nhận, Đang xử lý, Đang giao, Đã giao, Đã hủy, Đã trả hàng).
+    \item \textbf{Wishlist:} danh sách sản phẩm yêu thích.
+    \item \textbf{Đánh giá của tôi:} danh sách các đánh giá người dùng đã gửi.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_15_profile_info.png}
+    \caption{Trang tài khoản cá nhân -- tab Thông tin của bạn}
+    \label{fig:profile_info}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_16_profile_orders.png}
+    \caption{Tab Đơn mua và nhãn trạng thái đơn hàng}
+    \label{fig:profile_orders}
+\end{figure}
+
+\subsection{Trang Quản lý (Admin Panel)}
+
+Trang Quản lý (Admin Panel) được thiết kế riêng để người quản trị thực hiện các công việc liên quan đến vận hành cửa hàng. Người quản trị đăng nhập bằng tài khoản riêng, tách biệt hoàn toàn với tài khoản khách hàng. Giao diện gồm thanh menu bên trái với sáu mục: Dashboard, Sản phẩm, Danh mục, Đơn hàng, Khách hàng và Thống kê; phía trên có ô tìm kiếm và biểu tượng chuông nhắc các đơn hàng đang chờ xác nhận cùng các sản phẩm sắp hết hàng.
+
+\textbf{Đăng nhập quản trị:}
+
+Người quản trị nhập email và mật khẩu quản trị. Nếu thông tin không đúng, hệ thống quay lại trang đăng nhập kèm thông báo lỗi; nếu đúng, người quản trị được chuyển đến Dashboard.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{hinh_3_17_admin_login.png}
+    \caption{Trang đăng nhập quản trị}
+    \label{fig:admin_login}
+\end{figure}
+
+\textbf{Dashboard:}
+
+Dashboard cho người quản trị cái nhìn nhanh về tình hình kinh doanh trong ngày. Phía trên là bốn thẻ số liệu: doanh thu hôm nay (so với hôm qua), đơn hàng mới (kèm số đơn chờ xử lý), sản phẩm đang bán (kèm số sản phẩm mới đăng trong 7 ngày) và khách hàng mới. Bên dưới là biểu đồ doanh thu 7 ngày gần nhất, biểu đồ số sản phẩm theo danh mục và bảng ``Đơn hàng gần đây''.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{hinh_3_18_admin_dashboard.png}
+    \caption{Dashboard của trang quản trị}
+    \label{fig:admin_dashboard}
+\end{figure}
+
+\textbf{Quản lý sản phẩm:}
+
+Người quản trị có thể tìm sản phẩm theo tên hoặc mã SKU, lọc theo danh mục và theo tồn kho (Còn hàng, Hết hàng, Ngừng bán). Bảng sản phẩm hiển thị hình ảnh, danh mục, giá, tình trạng máy, tồn kho cùng các nút sửa, xóa. Nút ``Thêm sản phẩm'' mở biểu mẫu nhập tên, danh mục, giá bán, tình trạng máy, số lượng tồn, hình ảnh, mô tả và thông số kỹ thuật; các dòng thông số được gợi ý tự động theo danh mục đã chọn (ví dụ laptop thì gợi ý CPU, RAM, ổ cứng...), giúp việc nhập liệu nhanh và thống nhất hơn.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_19_admin_products.png}\\[8pt]
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{hinh_3_19_modal_add.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{hinh_3_19_modal_edit.png}
+    \end{minipage}
+    \caption{Trang Quản lý sản phẩm và hộp thoại Thêm sản phẩm}
+    \label{fig:admin_products}
+\end{figure}
+
+\textbf{Quản lý danh mục:}
+
+Trang hiển thị danh sách danh mục cùng số sản phẩm và trạng thái hiển thị của từng danh mục. Người quản trị có thể thêm, sửa hoặc xóa danh mục; mỗi danh mục gồm tên, mô tả và trạng thái Hiển thị/Ẩn.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh_3_20_admin_categories.png}
+    \caption{Trang Quản lý danh mục}
+    \label{fig:admin_categories}
+\end{figure}
+
+\textbf{Quản lý đơn hàng:}
+
+Người quản trị có thể tìm đơn theo mã đơn, tên khách hàng hoặc sản phẩm, đồng thời lọc theo trạng thái đơn. Mỗi dòng hiển thị mã đơn, khách hàng, sản phẩm, tổng tiền, ngày đặt và trạng thái; với đơn đang chờ xác nhận có thêm nút xác nhận nhanh, còn nút xem chi tiết mở hộp thoại thông tin đơn để cập nhật trạng thái theo đúng quy trình xử lý.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{hinh_3_21_admin_orders.png}\\[8pt]
+    \includegraphics[width=0.58\textwidth]{hinh_3_21_order_detail.png}
+    \caption{Trang Quản lý đơn hàng và hộp thoại chi tiết đơn}
+    \label{fig:admin_orders}
+\end{figure}
+
+\textbf{Quản lý khách hàng:}
+
+Danh sách khách hàng gồm họ tên, email, lịch sử mua hàng, ngày tham gia và trạng thái tài khoản. Người quản trị có thể tìm kiếm, lọc theo trạng thái (Hoạt động, Đã khóa), khóa hoặc mở khóa tài khoản, và xem chi tiết từng khách hàng cùng bảng lịch sử đơn hàng của họ.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{hinh_3_22_admin_customers.png}\\[8pt]
+    \includegraphics[width=0.58\textwidth]{hinh_3_22_customer_detail.png}
+    \caption{Trang Quản lý khách hàng và hộp thoại chi tiết khách hàng}
+    \label{fig:admin_customers}
+\end{figure}
+
+\textbf{Thống kê:}
+
+Trang Thống kê cho phép chọn khoảng thời gian (30 ngày qua, Quý này, Năm nay) và hiển thị bốn chỉ số: tổng doanh thu, tổng đơn hàng, sản phẩm đã bán, khách hàng mới, kèm mức tăng giảm so với kỳ trước. Bên dưới là biểu đồ doanh thu theo tháng trong 6 tháng gần nhất, bảng sản phẩm bán chạy nhất và tỉ lệ các danh mục bán ra.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{hinh_3_23_admin_stats.png}
+    \caption{Trang Thống kê}
+    \label{fig:admin_stats}
+\end{figure}
+
+\section{Chức năng của Website}
+
+\subsection{Hiển thị danh sách sản phẩm}
+
+Hiển thị danh sách sản phẩm là chức năng khá quan trọng đối với một trang thương mại điện tử, vì nhờ nó mà dữ liệu sản phẩm từ cơ sở dữ liệu mới thực sự đến được với người dùng.
+
+Dữ liệu được lấy từ cơ sở dữ liệu MySQL thông qua PHP: bảng sản phẩm được liên kết với bảng danh mục và bảng hình ảnh để lấy tên danh mục cùng ảnh chính của từng sản phẩm. Chỉ những sản phẩm đang ở trạng thái bán mới được hiển thị. Ở trang chủ, hệ thống lấy 12 sản phẩm mới nhất; ở trang danh sách, hệ thống chia trang với 12 sản phẩm mỗi trang, người dùng có thể sắp xếp theo mới nhất hoặc theo giá tăng/giảm.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+$sql = "
+    SELECT p.id, p.name, p.price, p.condition_type,
+           c.name AS category_name, pi.image_url
+    FROM products p
+    LEFT JOIN categories c
+        ON p.category_id = c.id
+    LEFT JOIN product_images pi
+        ON p.id = pi.product_id AND pi.is_primary = 1
+    WHERE p.status = 'available'
+    ORDER BY $orderBy
+    LIMIT 12
+";
+$products = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+
+// ... phia duoi la vong lap do du lieu ra luoi the san pham
+foreach ($products as $sp) { ?>
+    <div class="product-card">
+        <img src="<?= htmlspecialchars($sp['image_url']) ?>" alt="">
+        <span class="cat"><?= htmlspecialchars($sp['category_name']) ?></span>
+        <h3><?= htmlspecialchars($sp['name']) ?></h3>
+        <span class="badge"><?= $nhanTinhTrang[$sp['condition_type']] ?></span>
+        <p class="price"><?= number_format($sp['price'], 0, ',', '.') ?>d</p>
+        <a href="product_detail.php?id=<?= $sp['id'] ?>">Xem chi tiet</a>
+    </div>
+<?php }
+\end{lstlisting}
+    \caption{Đoạn code truy vấn và hiển thị danh sách sản phẩm dạng lưới thẻ}
+    \label{fig:code_product_list}
+\end{figure}
+
+\subsection{Chức năng tìm kiếm và lọc}
+
+Chức năng tìm kiếm giúp người dùng tìm sản phẩm nhanh hơn nhiều so với việc lướt qua từng sản phẩm trong danh sách. Người dùng nhập từ khóa vào ô tìm kiếm trên header (ví dụ ``iPhone 12'') rồi nhấn Enter, hệ thống sẽ chuyển đến trang danh sách và hiển thị các sản phẩm phù hợp.
+
+Từ khóa được tách thành từng từ theo khoảng trắng; mỗi từ phải xuất hiện trong tên sản phẩm, mô tả hoặc tên danh mục thì sản phẩm mới được trả về. Kết quả có thể tiếp tục thu hẹp bằng bộ lọc danh mục, bộ lọc tình trạng máy và sắp xếp theo giá. Các tham số truy vấn đều được truyền qua câu lệnh chuẩn bị sẵn (prepared statement) nhằm tránh lỗi SQL Injection.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{hinh_3_25_search_iphone.png}
+    \caption{Kết quả tìm kiếm với từ khóa ``iphone''}
+    \label{fig:search_iphone}
+\end{figure}
+
+\subsection{Xem chi tiết sản phẩm}
+
+Xem chi tiết sản phẩm là chức năng đi kèm với chức năng xem danh sách, giúp người dùng nắm được toàn bộ thông tin của thiết bị trước khi quyết định có phù hợp với mình hay không. Khi người dùng chọn một sản phẩm, hệ thống chuyển đến trang chi tiết, truy vấn thông tin sản phẩm theo mã, danh mục, danh sách hình ảnh, thông số kỹ thuật (lưu dưới dạng JSON trong cơ sở dữ liệu) và các đánh giá đang hiển thị; điểm đánh giá trung bình được tính dựa trên các đánh giá này. Trường hợp mã sản phẩm không hợp lệ hoặc sản phẩm không còn tồn tại, hệ thống thông báo và đưa người dùng về lại trang danh sách.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{hinh_3_26_product_detail.png}
+    \caption{Trang Chi tiết sản phẩm}
+    \label{fig:func_product_detail}
+\end{figure}
+
+\subsection{Chức năng giỏ hàng}
+
+Giỏ hàng cho phép người dùng lưu lại các sản phẩm muốn mua trước khi thanh toán. Chức năng này yêu cầu đăng nhập; mỗi người dùng có một giỏ hàng riêng được lưu trong cơ sở dữ liệu nên giỏ hàng vẫn còn nguyên khi đăng nhập lại ở lần sau. Thao tác thêm sản phẩm được thực hiện bằng AJAX, nghĩa là trang không cần tải lại mà chỉ hiện hộp thoại thông báo và cập nhật số lượng trên biểu tượng giỏ hàng.
+
+Khi thêm sản phẩm, hệ thống kiểm tra sản phẩm có tồn tại, đang được bán và còn hàng hay không; nếu sản phẩm đã có trong giỏ thì số lượng được cộng dồn, và tổng số lượng không được vượt quá tồn kho hiện có. Tại trang giỏ hàng, người dùng có thể tăng, giảm số lượng hoặc xóa sản phẩm; phần tạm tính và tổng thanh toán sẽ được cập nhật tương ứng ngay sau đó.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{hinh_3_27_add_to_cart.png}
+    \caption{Thao tác thêm sản phẩm vào giỏ hàng}
+    \label{fig:add_to_cart}
+\end{figure}
+
+\subsection{Chức năng yêu thích (wishlist)}
+
+Không phải lúc nào người dùng cũng mua ngay. Nhiều khi thấy một chiếc máy ưng ý nhưng chưa đủ tiền, hoặc còn muốn so sánh thêm vài món nữa, thì họ cần một chỗ để đánh dấu lại. Đó là lý do nhóm làm thêm danh sách yêu thích.
+
+Ở trang chi tiết sản phẩm có một nút hình trái tim. Người dùng chưa đăng nhập bấm vào sẽ được nhắc đăng nhập; còn nếu đã đăng nhập thì một lần bấm là thêm vào danh sách, bấm lần nữa là bỏ ra -- cùng một nút, hệ thống tự biết nên thêm hay nên xóa dựa vào việc sản phẩm đó đã có trong bảng \code{wishlists} hay chưa. Thao tác này cũng chạy bằng AJAX nên trang không bị tải lại, chỉ có nút đổi màu và một thông báo nhỏ hiện lên góc màn hình rồi tự tắt sau khoảng hai giây.
+
+Do bảng \code{wishlists} có ràng buộc duy nhất trên cặp (\code{user\_id}, \code{product\_id}) nên dù người dùng có bấm nhanh nhiều lần thì cũng không bao giờ tạo ra hai dòng trùng nhau. Toàn bộ sản phẩm đã đánh dấu được gom lại ở tab ``Wishlist'' trong trang tài khoản cá nhân, và người dùng có thể bỏ bớt ngay tại đó.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{hinh_3_28_wishlist_off.png}\\[6pt]
+    \includegraphics[width=0.78\textwidth]{hinh_3_28_wishlist_on.png}
+    \caption{Thao tác thêm vào wishlist}
+    \label{fig:wishlist}
+\end{figure}
+
+\subsection{Chức năng đặt hàng và thanh toán}
+
+Khi người dùng nhấn ``Hoàn tất đặt hàng'', thông tin giao hàng và phương thức thanh toán được gửi lên máy chủ bằng AJAX. Máy chủ không tin vào dữ liệu giỏ hàng gửi từ phía trình duyệt mà lấy lại giỏ hàng từ cơ sở dữ liệu, sau đó thực hiện toàn bộ quy trình trong một giao dịch (transaction) gồm các bước sau:
+
+\begin{itemize}
+    \item Kiểm tra mã bảo mật (CSRF), thông tin người nhận và số điện thoại.
+    \item Khóa các dòng sản phẩm liên quan, kiểm tra sản phẩm còn được bán và đủ tồn kho, tránh trường hợp bán vượt số lượng khi nhiều người đặt cùng lúc.
+    \item Tạo đơn hàng với mã đơn tự sinh, tạo các dòng chi tiết đơn hàng và trừ tồn kho tương ứng.
+    \item Tạo bản ghi thanh toán ở trạng thái chờ.
+    \item Xóa các sản phẩm đã đặt khỏi giỏ hàng.
+\end{itemize}
+
+Nếu có bất kỳ bước nào lỗi, toàn bộ giao dịch sẽ được hoàn tác để dữ liệu không bị sai lệch. Khi đặt hàng thành công, người dùng được chuyển đến trang tài khoản để theo dõi đơn hàng của mình.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+try {
+    $pdo->beginTransaction();
+
+    // Lay lai gio hang tu CSDL, khoa cac dong san pham lien quan
+    $stmt = $pdo->prepare("
+        SELECT ci.id AS cart_item_id, ci.quantity,
+               p.id AS product_id, p.name, p.sku, p.price, p.stock, p.status
+        FROM cart_items ci
+        JOIN products p ON p.id = ci.product_id
+        WHERE ci.cart_id = ?
+        FOR UPDATE
+    ");
+    $stmt->execute([$cartRow['id']]);
+    $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    foreach ($items as $it) {
+        if ($it['status'] !== 'available') {
+            $pdo->rollBack();
+            $respond(false, 'San pham "'.$it['name'].'" hien khong con ban.');
+        }
+        if ((int)$it['stock'] < (int)$it['quantity']) {
+            $pdo->rollBack();
+            $respond(false, 'San pham "'.$it['name'].'" khong du ton kho.');
+        }
+    }
+
+    $orderCode = 'DH' . date('YmdHis') . strtoupper(bin2hex(random_bytes(3)));
+    $pdo->prepare("INSERT INTO orders (...) VALUES (...)")->execute([...]);
+    $orderId = (int)$pdo->lastInsertId();
+
+    $insItem = $pdo->prepare("INSERT INTO order_items
+        (order_id, product_id, product_name, sku, quantity, unit_price, subtotal)
+        VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $updStock = $pdo->prepare("UPDATE products SET stock = stock - ? WHERE id = ?");
+
+    foreach ($items as $it) {
+        $insItem->execute([$orderId, $it['product_id'], $it['name'], $it['sku'],
+                           $it['quantity'], $it['price'], $it['price'] * $it['quantity']]);
+        $updStock->execute([$it['quantity'], $it['product_id']]);
+    }
+
+    $pdo->prepare("INSERT INTO payments (order_id, payment_method, amount, status,
+                   created_at, updated_at) VALUES (?, ?, ?, 'pending', NOW(), NOW())")
+        ->execute([$orderId, $paymentMethod, $totalNow]);
+
+    $pdo->prepare("DELETE FROM cart_items WHERE cart_id = ?")->execute([$cartRow['id']]);
+    $pdo->commit();
+    $respond(true, 'Dat hang thanh cong!', ['order_code' => $orderCode]);
+} catch (Throwable $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    $respond(false, 'Co loi xay ra khi dat hang, vui long thu lai.');
+}
+\end{lstlisting}
+    \caption{Đoạn code xử lý transaction đặt hàng và thông báo đặt hàng thành công}
+    \label{fig:code_checkout_tx}
+\end{figure}
+
+\subsection{Chức năng đăng ký, đăng nhập và quản lý tài khoản}
+
+Khi đăng ký, hệ thống kiểm tra họ tên không được để trống, email phải đúng định dạng và chưa được sử dụng, mật khẩu tối thiểu 6 ký tự. Mật khẩu không được lưu trực tiếp mà được mã hóa một chiều bằng hàm \code{password\_hash} trước khi lưu vào cơ sở dữ liệu.
+
+Khi đăng nhập, hệ thống đối chiếu mật khẩu bằng \code{password\_verify}. Tài khoản bị khóa hoặc chưa kích hoạt sẽ bị từ chối kèm thông báo tương ứng. Đăng nhập thành công, thông tin người dùng được lưu vào phiên làm việc (session) để các trang khác nhận biết trạng thái đăng nhập. Người dùng cũng có thể cập nhật họ tên, email, số điện thoại, ngày sinh và địa chỉ tại trang tài khoản; các trường này đều được kiểm tra hợp lệ và chống trùng email trước khi lưu.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{hinh_3_30_login_error.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{hinh_3_30_register_error.png}
+    \end{minipage}
+    \caption{Thông báo lỗi khi đăng nhập sai và khi đăng ký trùng email}
+    \label{fig:auth_errors}
+\end{figure}
+
+\subsection{Chức năng quản trị}
+
+Phân hệ quản trị chỉ truy cập được sau khi đăng nhập bằng tài khoản quản trị (lưu ở bảng riêng, mật khẩu được mã hóa); mỗi trang quản trị đều kiểm tra phiên đăng nhập của quản trị viên và chuyển về trang đăng nhập nếu chưa xác thực. Các chức năng chính gồm:
+
+\begin{itemize}
+    \item Thêm, sửa, xóa và tìm kiếm sản phẩm, có tải hình ảnh và nhập thông số kỹ thuật theo mẫu của từng danh mục.
+    \item Thêm, sửa, xóa danh mục.
+    \item Xem, tìm kiếm, lọc đơn hàng và cập nhật trạng thái đơn: chờ xác nhận, đã xác nhận, đang xử lý, đang giao, đã giao, đã hủy, trả hàng.
+    \item Xem thông tin khách hàng, lịch sử mua hàng, khóa hoặc mở khóa tài khoản.
+    \item Xem thống kê doanh thu, đơn hàng, sản phẩm bán chạy và tỉ lệ danh mục theo từng khoảng thời gian.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\textwidth]{hinh_3_31_admin_order_status.png}
+    \caption{Cập nhật trạng thái đơn hàng trong trang quản trị}
+    \label{fig:admin_order_status}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{hinh_3_32_admin_lock_user.png}
+    \caption{Khóa tài khoản khách hàng trong trang quản trị}
+    \label{fig:admin_lock_user}
+\end{figure}
+
+\section{Những kỹ thuật đã áp dụng khi viết code}
+
+Hai mục trên nói về việc website trông như thế nào và làm được những gì. Mục này nói về phần nằm phía sau: nhóm đã dùng những kỹ thuật gì để làm ra các chức năng đó. Nhóm chỉ chọn những thứ thực sự có trong mã nguồn của TheSecond và có ảnh hưởng rõ đến cách trang web chạy, chứ không liệt kê lý thuyết chung chung.
+
+Về môi trường, website chạy trên XAMPP với PHP 8.2 và hệ quản trị cơ sở dữ liệu MariaDB 10.4.32. Phía giao diện dùng HTML, CSS và JavaScript thuần, không dùng framework; chỉ mượn thêm thư viện Lucide để lấy bộ biểu tượng. Phía máy chủ dùng PHP thuần, mọi truy vấn đều đi qua PDO.
+
+\subsection{Kết nối cơ sở dữ liệu bằng PDO}
+
+Toàn bộ website chỉ có duy nhất một tệp lo việc kết nối là \code{api/config/database.php}, các tệp khác chỉ cần \code{require\_once} tệp này là có sẵn biến \code{\$pdo} để dùng. Làm vậy thì khi đổi mật khẩu hay đổi tên cơ sở dữ liệu, nhóm chỉ phải sửa một chỗ.
+
+Có ba tùy chọn nhóm bật ngay từ đầu và chúng khá quan trọng. \code{ERRMODE\_EXCEPTION} làm cho lỗi SQL ném ra ngoại lệ thay vì âm thầm trả về \code{false}, nhờ đó các khối \code{try/catch} mới bắt được lỗi và mới rollback được khi đặt hàng. \code{FETCH\_ASSOC} cho dữ liệu trả về dạng mảng theo tên cột, đỡ phải viết dài dòng. Còn \code{EMULATE\_PREPARES} đặt bằng \code{false} là để PHP gửi câu lệnh chuẩn bị sẵn xuống thẳng MariaDB thay vì tự ghép chuỗi ở phía PHP -- đây mới là cách chống SQL Injection thật sự.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+$dsn = "mysql:host={$host};dbname={$dbname};charset={$charset}";
+
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $username, $password, $options);
+} catch (PDOException $e) {
+    http_response_code(500);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'success' => false,
+        'message' => 'Khong the ket noi co so du lieu.'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+\end{lstlisting}
+    \caption{Đoạn code kết nối cơ sở dữ liệu bằng PDO}
+    \label{fig:code_pdo}
+\end{figure}
+
+\subsection{Câu lệnh chuẩn bị sẵn và cách ghép điều kiện tìm kiếm}
+
+Ô tìm kiếm là chỗ nguy hiểm nhất của một website, vì người dùng gõ gì vào đó cũng được. Nếu nối thẳng chuỗi người dùng nhập vào câu SQL thì chỉ cần một dấu nháy là câu lệnh gãy, nặng hơn thì mất dữ liệu. Vì vậy mọi giá trị đi từ người dùng xuống cơ sở dữ liệu đều được truyền qua tham số của câu lệnh chuẩn bị sẵn, không có ngoại lệ.
+
+Cách tìm kiếm của TheSecond cũng hơi khác một chút so với việc tìm nguyên cụm. Từ khóa được tách ra theo khoảng trắng, rồi mỗi từ phải xuất hiện trong tên sản phẩm, mô tả hoặc tên danh mục thì sản phẩm mới được trả về. Nhờ vậy gõ ``iphone 12'' vẫn ra kết quả kể cả khi tên sản phẩm trong cơ sở dữ liệu là ``iPhone 12 Pro Max 128GB''. Mỗi từ được gắn một tham số riêng đánh số theo thứ tự, sau đó các mệnh đề được nối lại bằng \code{AND}.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+$where  = ["p.status = 'available'"];
+$params = [];
+
+if ($q !== '') {
+    $keywords = explode(' ', $q);
+    $searchClauses = [];
+
+    foreach ($keywords as $index => $word) {
+        $word = trim($word);
+        if ($word !== '') {
+            // Moi tu se duoc tim trong ten, mo ta hoac danh muc
+            $searchClauses[] = "(p.name LIKE :q_name_$index
+                                 OR p.description LIKE :q_desc_$index
+                                 OR c.name LIKE :q_cat_$index)";
+            $params[":q_name_$index"] = '%' . $word . '%';
+            $params[":q_desc_$index"] = '%' . $word . '%';
+            $params[":q_cat_$index"]  = '%' . $word . '%';
+        }
+    }
+    if (!empty($searchClauses)) {
+        $where[] = "(" . implode(' AND ', $searchClauses) . ")";
+    }
+}
+
+if ($category_id > 0) { $where[] = "p.category_id = :cat"; $params[':cat'] = $category_id; }
+if ($condition !== '') { $where[] = "p.condition_type = :cond"; $params[':cond'] = $condition; }
+
+$stmt = $pdo->prepare("SELECT ... WHERE " . implode(' AND ', $where) . " ORDER BY $orderBy");
+$stmt->execute($params);
+\end{lstlisting}
+    \caption{Đoạn code tách từ khóa và ghép điều kiện lọc bằng tham số}
+    \label{fig:code_search_prepared}
+\end{figure}
+
+\subsection{Modal -- hộp thoại dùng chung}
+
+Ban đầu nhóm dùng hàm \code{alert()} của JavaScript cho mọi thông báo. Chạy thì vẫn chạy, nhưng hộp thoại đó là của trình duyệt nên không chèn được hình sản phẩm, không đặt được hai nút lựa chọn, và nhìn lạc hẳn so với phần còn lại của trang. Vì vậy nhóm thay bằng modal tự viết.
+
+Cách làm khá đơn giản. Mỗi modal là một thẻ \code{div} phủ kín màn hình, mặc định để \code{display: none} nên không thấy gì. Bên trong nó là một thẻ \code{div} khác chứa nội dung thật -- tiêu đề, hình sản phẩm, các nút. Khi cần hiện, JavaScript chỉ thêm class \code{"show"} vào thẻ ngoài, và CSS đã quy định sẵn rằng \code{.modal.show} thì \code{display: flex}. Nhờ flex kèm \code{align-items: center} và \code{justify-content: center} nên hộp thoại tự nằm giữa màn hình mà không cần tính toán tọa độ.
+
+Hai hàm \code{openModal} và \code{closeModal} vì vậy chỉ có đúng một dòng lệnh. Nhóm cũng thêm hiệu ứng \code{pdModalIn} để hộp thoại hiện ra có mờ dần và nhích lên một chút thay vì bật ra đột ngột, và gắn thêm một sự kiện click: nếu người dùng bấm vào vùng nền tối bên ngoài (tức \code{e.target} đúng bằng chính thẻ modal chứ không phải nội dung bên trong) thì hộp thoại tự đóng.
+
+\begin{figure}[H]
+\begin{lstlisting}
+/* ===== CSS ===== */
+.modal {
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,.55);
+    display: none;             /* mac dinh an */
+    align-items: center; justify-content: center;
+    padding: 20px; z-index: 1000;
+}
+.modal.show { display: flex; } /* co class show thi hien ra giua man hinh */
+.modal-box {
+    background: #fff; border-radius: 20px;
+    width: 100%; max-width: 440px; padding: 28px; text-align: center;
+    animation: pdModalIn .2s ease;
+}
+@keyframes pdModalIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ===== JavaScript ===== */
+function openModal(id)  { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// Bam ra ngoai vung noi dung thi dong modal
+document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+        if (e.target === m) closeModal(m.id);
+    });
+});
+\end{lstlisting}
+    \caption{Đoạn code CSS và JavaScript điều khiển modal}
+    \label{fig:code_modal_css_js}
+\end{figure}
+
+Phần HTML của modal được viết sẵn trong trang và nằm im ở đó cho tới khi cần. Ví dụ hộp thoại ``Yêu cầu đăng nhập'' dùng chung cho cả nút ``Thêm giỏ hàng'', nút ``Mua ngay'' lẫn nút yêu thích: nhóm chỉ viết một modal, còn câu thông báo thì thay bằng JavaScript tùy theo người dùng vừa bấm nút nào. Cách này đỡ phải viết ba hộp thoại gần giống nhau.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=HTML]
+<!-- MODAL: Yeu cau dang nhap (dung chung cho ca 3 nut) -->
+<div class="modal" id="loginRequiredModal">
+    <div class="modal-box">
+        <h3 id="loginRequiredTitle">Yeu cau dang nhap</h3>
+        <p id="loginRequiredMsg">Vui long dang nhap de tiep tuc.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn-line"
+                    onclick="closeModal('loginRequiredModal')">De sau</button>
+            <a href="auth.html" class="btn-fill">Dang nhap ngay</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function requireLogin(message) {
+    document.getElementById('loginRequiredMsg').textContent = message;
+    openModal('loginRequiredModal');
+}
+// Khi bam "Them gio hang" ma chua dang nhap:
+requireLogin('Vui long dang nhap de them san pham vao gio hang!');
+</script>
+\end{lstlisting}
+    \caption{Đoạn code khai báo và tái sử dụng modal ``Yêu cầu đăng nhập''}
+    \label{fig:code_modal_login}
+\end{figure}
+
+Bên phân hệ quản trị, hai hàm \code{openModal} và \code{closeModal} được đưa hẳn vào tệp dùng chung \code{admin/admin.js}, nên các trang Sản phẩm, Danh mục, Đơn hàng và Khách hàng đều gọi được mà không phải viết lại. Các hộp thoại thêm sản phẩm, sửa sản phẩm, xem chi tiết đơn hay xem chi tiết khách hàng đều chạy theo đúng cơ chế này.
+
+\subsection{AJAX với \code{fetch()} để không phải tải lại trang}
+
+Những thao tác nhỏ như thêm sản phẩm vào giỏ, tăng giảm số lượng, đánh dấu yêu thích hay bấm hoàn tất đặt hàng đều không cần tải lại cả trang. Nhóm dùng hàm \code{fetch()} của JavaScript để gửi yêu cầu xuống PHP, phía PHP xử lý xong thì trả về một chuỗi JSON, rồi JavaScript đọc chuỗi đó và cập nhật lại đúng phần cần đổi trên màn hình.
+
+Một chi tiết nhỏ nhưng bắt buộc phải có là \code{credentials: "include"}. Vì trạng thái đăng nhập được lưu trong session của PHP, nếu không gửi kèm cookie thì máy chủ sẽ không biết người đang gọi là ai và luôn trả về ``vui lòng đăng nhập''. Sau khi thêm vào giỏ thành công, máy chủ trả luôn số lượng mới trong giỏ để JavaScript cập nhật con số trên biểu tượng giỏ hàng, rồi mở modal xác nhận.
+
+\begin{figure}[H]
+\begin{lstlisting}
+document.getElementById('add-to-cart-btn').addEventListener('click', async function () {
+    if (!isLoggedIn) {
+        requireLogin('Vui long dang nhap de them san pham vao gio hang!');
+        return;
+    }
+
+    try {
+        const response = await fetch('../api/cart/add.php', {
+            method: 'POST',
+            credentials: 'include', // gui kem cookie de PHP biet phien dang nhap
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'product_id=' + productId
+        });
+
+        const data = await response.json();
+
+        if (!data.success) { alert(data.message); return; }
+
+        // Cap nhat so luong tren bieu tuong gio hang
+        document.getElementById('cart-count').textContent = data.cart_count;
+
+        // Mo modal xac nhan thay cho alert()
+        openModal('addToCartModal');
+    } catch (error) {
+        console.error(error);
+        alert('Khong the them san pham vao gio hang.');
+    }
+});
+\end{lstlisting}
+    \caption{Đoạn code gửi yêu cầu thêm giỏ hàng bằng \code{fetch()}}
+    \label{fig:code_fetch}
+\end{figure}
+
+Phía PHP, tệp \code{api/cart/add.php} kiểm tra lần lượt: có đúng là phương thức POST không, người gọi đã đăng nhập chưa, mã sản phẩm có hợp lệ không, sản phẩm có tồn tại và còn đang bán không, còn hàng không. Nếu sản phẩm đã nằm trong giỏ thì cộng dồn số lượng chứ không tạo dòng mới, và tổng số lượng sau khi cộng vẫn phải nhỏ hơn hoặc bằng tồn kho. Mỗi trường hợp lỗi đều trả về một mã HTTP riêng (401, 404, 400) kèm câu thông báo tiếng Việt để phía JavaScript hiện ra cho người dùng.
+
+\subsection{Session và việc phân tách hai phân hệ}
+
+HTTP vốn không nhớ gì cả, mỗi lần tải trang là một lần hoàn toàn mới. Để website biết ai đang đăng nhập, nhóm dùng session của PHP. Khi đăng nhập thành công, thông tin người dùng được ghi vào \code{\$\_SESSION}; từ đó về sau mọi trang chỉ cần gọi \code{session\_start()} rồi kiểm tra \code{\$\_SESSION["user\_id"]} là biết ngay.
+
+Điểm đáng nói là tài khoản khách và tài khoản quản trị dùng hai khóa session khác nhau: \code{user\_id} cho khách, \code{admin\_id} cho quản trị. Hai bên nằm ở hai bảng riêng trong cơ sở dữ liệu nên không có chuyện một khách hàng vô tình vào được trang quản trị. Mỗi trang trong phân hệ quản trị đều kiểm tra \code{admin\_id} ngay từ dòng đầu, chưa có thì đá thẳng về trang đăng nhập quản trị, chưa kịp hiện gì hết.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+/* --- api/auth/login_user.php: luu phien sau khi dang nhap dung --- */
+$_SESSION['user_id']     = (int)$user['id'];
+$_SESSION['user_name']   = $user['full_name'];
+$_SESSION['user_email']  = $user['email'];
+$_SESSION['user_avatar'] = $user['avatar'];
+$_SESSION['user_role']   = $user['role'];
+
+/* --- api/admin/main/admin_auth.php: chan trang quan tri --- */
+session_start();
+
+if (!isset($_SESSION['admin_id'])) {
+    header('Location: ../../../admin/admin_login.html');
+    exit;
+}
+\end{lstlisting}
+    \caption{Đoạn code lưu phiên đăng nhập và chặn truy cập trang quản trị}
+    \label{fig:code_session}
+\end{figure}
+
+Ở trang chủ, nhóm còn đọc lại họ tên và ảnh đại diện từ cơ sở dữ liệu thay vì tin hoàn toàn vào session. Lý do là nếu người dùng vừa đổi ảnh đại diện xong, dữ liệu trong session vẫn là ảnh cũ; đọc lại một lần rồi ghi đè vào session sẽ tránh được chuyện đổi ảnh rồi mà trên header vẫn hiện ảnh cũ.
+
+\subsection{Mật khẩu, mã CSRF và chống XSS}
+
+Mật khẩu không bao giờ được lưu nguyên văn. Khi đăng ký, nhóm dùng \code{password\_hash()} để băm mật khẩu rồi mới lưu vào cơ sở dữ liệu; khi đăng nhập thì dùng \code{password\_verify()} để đối chiếu. Đây là hàm băm một chiều, nghĩa là có mở cơ sở dữ liệu ra cũng không đọc ngược lại được mật khẩu gốc. Ngoài ra hệ thống còn từ chối những tài khoản đang ở trạng thái \code{blocked} hoặc \code{inactive}, và cố ý trả về cùng một câu thông báo cho cả hai trường hợp sai email và sai mật khẩu để người ngoài không dò được email nào đã tồn tại.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+/* --- Dang ky: bam mat khau truoc khi luu --- */
+$passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+$stmt = $pdo->prepare(
+    'INSERT INTO users (full_name, email, password, role, status)
+     VALUES (:full_name, :email, :password, :role, :status)'
+);
+$stmt->execute([
+    'full_name' => $fullName,
+    'email'     => $email,
+    'password'  => $passwordHash,
+    'role'      => 'user',
+    'status'    => 'active'
+]);
+
+/* --- Dang nhap: doi chieu --- */
+if (!password_verify($password, $user['password'])) {
+    http_response_code(401);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Email hoac mat khau khong dung.'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+\end{lstlisting}
+    \caption{Đoạn code băm và đối chiếu mật khẩu}
+    \label{fig:code_password}
+\end{figure}
+
+Riêng trang thanh toán có thêm mã CSRF. Khi mở trang, hệ thống sinh một chuỗi ngẫu nhiên bằng \code{random\_bytes} rồi cất vào session và đồng thời nhúng vào biểu mẫu dưới dạng ô ẩn. Lúc người dùng bấm ``Hoàn tất đặt hàng'', mã này được gửi kèm lên và phải khớp với mã trong session thì đơn mới được tạo. Mục đích là để một trang web khác không thể tự gửi yêu cầu đặt hàng thay người dùng. Phép so sánh dùng \code{hash\_equals} chứ không dùng dấu bằng thông thường.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+/* --- Sinh ma khi mo trang thanh toan --- */
+$_SESSION['csrf'] ??= bin2hex(random_bytes(16));
+
+/* --- Nhung vao bieu mau --- */
+<input type="hidden" id="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
+
+/* --- Kiem tra truoc khi tao don --- */
+if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+    $respond(false, 'Phien lam viec da het han, vui long tai lai trang.');
+}
+\end{lstlisting}
+    \caption{Đoạn code sinh và kiểm tra mã CSRF khi đặt hàng}
+    \label{fig:code_csrf}
+\end{figure}
+
+Cuối cùng là XSS. Mọi dữ liệu do người dùng nhập vào mà được in ngược ra màn hình -- tên người dùng, tên sản phẩm, nội dung đánh giá, địa chỉ giao hàng -- đều đi qua \code{htmlspecialchars()} trước khi hiển thị. Hàm này đổi các ký tự như dấu nhỏ hơn, lớn hơn thành dạng an toàn, nên nếu ai đó cố đặt tên tài khoản là một đoạn thẻ script thì trình duyệt cũng chỉ in ra dòng chữ đó chứ không chạy nó.
+
+\subsection{Lưu thông số kỹ thuật dưới dạng JSON}
+
+Đây là chỗ nhóm phải suy nghĩ lâu nhất khi thiết kế cơ sở dữ liệu. Mỗi loại thiết bị có bộ thông số hoàn toàn khác nhau: điện thoại có dung lượng, RAM, chip, màn hình; loa Bluetooth lại có công suất, thời lượng pin, chuẩn chống nước; cáp sạc thì chỉ có chiều dài và công suất. Nếu mỗi thông số là một cột thì bảng \code{products} sẽ phồng lên rất nhanh và đa số ô sẽ để trống. Nếu tách ra một bảng phụ thì phải thêm bảng, thêm join, trong khi thông số chỉ dùng để hiển thị chứ không dùng để lọc hay tính toán.
+
+Cách nhóm chọn là gom hết vào một cột \code{specifications} kiểu \code{longtext} và lưu dưới dạng JSON, kèm ràng buộc \code{CHECK (json\_valid(specifications))} để cơ sở dữ liệu tự chặn dữ liệu sai định dạng. Ở biểu mẫu thêm và sửa sản phẩm, người quản trị nhập từng cặp tên -- giá trị, mỗi cặp là một dòng và có thể thêm bớt tùy ý. Trước khi gửi đi, JavaScript gom tất cả các dòng lại thành một đối tượng rồi chuyển sang chuỗi JSON, nhét vào một ô ẩn. Phía PHP nhận được thì giải mã ra kiểm tra xem có đúng JSON không, đúng rồi mới mã hóa lại và lưu.
+
+\begin{figure}[H]
+\begin{lstlisting}
+/* --- JavaScript: gom cac dong thong so thanh JSON truoc khi submit --- */
+function collectSpecs(containerId, hiddenInputId) {
+    const keys   = document.querySelectorAll(`#${containerId} .spec-key`);
+    const values = document.querySelectorAll(`#${containerId} .spec-value`);
+    const data   = {};
+
+    keys.forEach((k, i) => {
+        const key = k.value.trim();
+        const val = values[i].value.trim();
+        if (key) data[key] = val;
+    });
+
+    document.getElementById(hiddenInputId).value = JSON.stringify(data);
+}
+
+/* --- PHP: kiem tra truoc khi luu --- */
+$specifications = trim($_POST['specifications'] ?? '');
+
+if ($specifications === '') {
+    $specifications = null;
+} else {
+    $decoded = json_decode($specifications, true);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        die('Thong so ky thuat khong hop le.');
+    }
+    $specifications = json_encode($decoded, JSON_UNESCAPED_UNICODE);
+}
+\end{lstlisting}
+    \caption{Đoạn code gom và kiểm tra thông số kỹ thuật dạng JSON}
+    \label{fig:code_json_specs}
+\end{figure}
+
+Khi hiển thị ở trang chi tiết sản phẩm, PHP chỉ cần \code{json\_decode} chuỗi đó ra rồi duyệt qua từng cặp để đổ vào bảng thông số. Cờ \code{JSON\_UNESCAPED\_UNICODE} được bật để tiếng Việt lưu xuống vẫn đọc được bằng mắt thường chứ không biến thành một dãy mã \code{\textbackslash{}u}.
+
+\subsection{Tải ảnh sản phẩm lên máy chủ}
+
+Biểu mẫu thêm và sửa sản phẩm có thuộc tính \code{enctype="multipart/form-data"} thì mới gửi được tệp lên. Phía PHP, ảnh nằm trong mảng \code{\$\_FILES}. Nhóm không lấy nguyên tên tệp gốc mà đổi thành dạng \code{product\_\{id\}\_\{thời điểm\}.\{đuôi\}}, vì tên gốc có thể chứa dấu tiếng Việt, khoảng trắng hoặc trùng với tệp đã có. Đuôi tệp cũng được lọc theo danh sách cho phép, không nằm trong danh sách thì từ chối luôn.
+
+Ảnh thật được đặt trong thư mục \code{uploads}, còn cơ sở dữ liệu chỉ lưu đường dẫn tương đối. Do mỗi sản phẩm hiện chỉ dùng một ảnh chính nên trước khi thêm ảnh mới, hệ thống xóa dòng ảnh có \code{is\_primary} bằng 1 của sản phẩm đó rồi mới chèn dòng mới vào.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+if (!empty($_FILES['image']['name']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+
+    $uploadDir = __DIR__ . '/uploads/';
+    if (!is_dir($uploadDir)) { mkdir($uploadDir, 0777, true); }
+
+    // Chi cho phep mot so duoi anh
+    $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+    $allowedExt = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+    if (!in_array($ext, $allowedExt)) {
+        die("Chi chap nhan file anh: jpg, jpeg, png, webp, gif");
+    }
+
+    // Dat lai ten file cho an toan va khong trung
+    $fileName   = 'product_' . $id . '_' . time() . '.' . $ext;
+    $targetFile = $uploadDir . $fileName;
+
+    if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
+        $imageUrl = 'uploads/' . $fileName; // CSDL chi luu duong dan
+
+        $pdo->prepare("DELETE FROM product_images
+                       WHERE product_id = ? AND is_primary = 1")->execute([$id]);
+
+        $pdo->prepare("INSERT INTO product_images (product_id, image_url, is_primary)
+                       VALUES (?, ?, 1)")->execute([$id, $imageUrl]);
+    }
+}
+\end{lstlisting}
+    \caption{Đoạn code xử lý tải ảnh sản phẩm lên máy chủ}
+    \label{fig:code_upload}
+\end{figure}
+
+\subsection{Phân trang, sắp xếp và lọc}
+
+Trang danh sách sản phẩm chỉ hiển thị 12 sản phẩm mỗi trang. Cách tính khá đơn giản: số trang hiện tại lấy từ tham số \code{page} trên đường dẫn, từ đó suy ra vị trí bắt đầu bằng công thức \code{(page - 1) * 12}, rồi đưa vào mệnh đề \code{LIMIT ... OFFSET}. Trước đó phải chạy thêm một câu \code{COUNT(*)} với đúng bộ điều kiện lọc để biết tổng cộng có bao nhiêu sản phẩm, từ đó tính ra tổng số trang và vẽ các nút chuyển trang ở cuối danh sách.
+
+Riêng phần sắp xếp thì không thể truyền qua tham số như các giá trị khác, vì \code{ORDER BY} là một phần của cú pháp câu lệnh chứ không phải là dữ liệu. Nhóm xử lý bằng cách cho người dùng chọn trong một danh sách cố định, rồi dùng \code{switch} để ánh xạ sang câu \code{ORDER BY} tương ứng. Người dùng có sửa đường dẫn trên trình duyệt thành gì đi nữa thì cũng chỉ rơi vào nhánh mặc định, không chèn được câu lệnh lạ vào.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+$page   = max(1, (int)($_GET['page'] ?? 1));
+$limit  = 12;
+$offset = ($page - 1) * $limit;
+
+// Sap xep: chi nhan cac gia tri co san, khong lay thang tu nguoi dung
+$orderBy = 'p.id DESC';
+switch ($_GET['sort'] ?? 'newest') {
+    case 'gia_tang': $orderBy = 'p.price ASC';  break;
+    case 'gia_giam': $orderBy = 'p.price DESC'; break;
+    default:         $orderBy = 'p.id DESC';
+}
+
+// Dem tong so san pham khop dieu kien de tinh so trang
+$stmtCount = $pdo->prepare("SELECT COUNT(*) FROM products p
+                            LEFT JOIN categories c ON p.category_id = c.id
+                            WHERE $whereSql");
+$stmtCount->execute($params);
+$totalItems = (int)$stmtCount->fetchColumn();
+$totalPages = max(1, ceil($totalItems / $limit));
+
+$stmt = $pdo->prepare("SELECT ... WHERE $whereSql
+                       ORDER BY $orderBy LIMIT $limit OFFSET $offset");
+$stmt->execute($params);
+\end{lstlisting}
+    \caption{Đoạn code phân trang và sắp xếp danh sách sản phẩm}
+    \label{fig:code_pagination}
+\end{figure}
+
+\subsection{Kiểm tra quyền sở hữu dữ liệu}
+
+Có một lỗi rất dễ mắc mà nhóm suýt bỏ qua. Khi người dùng đổi số lượng một sản phẩm trong giỏ, JavaScript gửi lên mã dòng giỏ hàng. Nếu phía PHP cứ thế cập nhật theo mã đó thì bất kỳ ai cũng có thể sửa số lượng trong giỏ hàng của người khác, chỉ cần đoán đúng một con số.
+
+Cách xử lý là không bao giờ chỉ tìm theo mã dòng, mà luôn nối thêm bảng \code{carts} và kiểm tra \code{user\_id} có đúng là người đang đăng nhập hay không. Nếu không phải thì truy vấn đơn giản là không trả về dòng nào, và hệ thống báo không tìm thấy sản phẩm trong giỏ. Nguyên tắc chung nhóm rút ra là: mã định danh gửi từ trình duyệt chỉ được xem là gợi ý, quyền sở hữu phải do máy chủ tự kiểm tra lại.
+
+\begin{figure}[H]
+\begin{lstlisting}[language=PHP]
+$stmt = $pdo->prepare("
+    SELECT ci.id, p.stock
+    FROM cart_items ci
+    INNER JOIN carts c    ON c.id = ci.cart_id
+    INNER JOIN products p ON p.id = ci.product_id
+    WHERE ci.id = ?
+      AND c.user_id = ?   -- gio hang phai thuoc ve nguoi dang dang nhap
+    LIMIT 1
+");
+$stmt->execute([$cartItemId, $userId]);
+
+$item = $stmt->fetch();
+
+if (!$item) {
+    http_response_code(404);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Khong tim thay san pham trong gio.'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+\end{lstlisting}
+    \caption{Đoạn code kiểm tra quyền sở hữu trước khi sửa giỏ hàng}
+    \label{fig:code_ownership}
+\end{figure}
+
+\subsection{Biểu đồ ở trang quản trị viết bằng CSS}
+
+Dashboard và trang Thống kê đều có biểu đồ cột, nhưng nhóm không dùng thư viện vẽ biểu đồ nào cả. PHP truy vấn ra dữ liệu, đẩy sang JavaScript dưới dạng một mảng gồm nhãn và giá trị; JavaScript tìm giá trị lớn nhất rồi đặt chiều cao của mỗi cột theo tỉ lệ phần trăm so với giá trị đó. Mỗi cột thực chất chỉ là một thẻ \code{div} có nền màu.
+
+Cách này nhẹ, không phải tải thêm tệp từ bên ngoài, và cũng đủ dùng cho nhu cầu hiện tại là nhìn nhanh xem doanh thu mấy ngày gần đây lên hay xuống.
+
+\begin{figure}[H]
+\begin{lstlisting}
+function renderBars(containerId, data) {
+    const el = document.getElementById(containerId);
+    if (!el || !Array.isArray(data) || data.length === 0) return;
+
+    // Lay gia tri lon nhat lam moc 100%
+    const max = Math.max(...data.map(d => d.v), 0.01);
+
+    el.innerHTML = data.map(d => `
+        <div class="bar-col">
+            <div class="bar" style="height:${(d.v / max * 100)}%"></div>
+            <div class="bar-label">${d.l}</div>
+        </div>`).join('');
+}
+
+if (window.revenueData) {
+    renderBars('revenueChart', window.revenueData);
+}
+\end{lstlisting}
+    \caption{Đoạn code vẽ biểu đồ cột bằng CSS ở trang quản trị}
+    \label{fig:code_css_chart}
+\end{figure}
+
+\subsection{Kết luận}
+
+Nhìn chung, những kỹ thuật nhóm dùng đều không quá phức tạp, phần lớn đã được học trên lớp. Cái khó nằm ở chỗ biết lúc nào thì cần tới chúng. Modal chỉ thật sự đáng viết khi thấy \code{alert()} quá xấu và không chèn được hình; transaction chỉ thấy cần thiết khi thử tưởng tượng cảnh hai người cùng đặt mua chiếc máy cuối cùng; việc kiểm tra quyền sở hữu chỉ lộ ra khi nhóm tự thử sửa mã dòng giỏ hàng gửi lên xem có ăn thua gì không.
+
+Phần còn thiếu thì vẫn còn. Chức năng quên mật khẩu mới dừng ở mức giao diện minh họa, chưa gửi email thật. Thanh toán bằng ví điện tử mới có trong cơ sở dữ liệu chứ chưa nối với cổng thanh toán nào. Mỗi sản phẩm cũng mới hiển thị một ảnh chính dù bảng \code{product\_images} đã đủ chỗ cho nhiều ảnh. Đây là những thứ nhóm sẽ làm tiếp nếu phát triển thêm.
