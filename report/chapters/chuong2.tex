@@ -1,0 +1,573 @@
+\chapter{ĐẶC TẢ HỆ THỐNG}
+
+\section{Tổng quan về hệ thống}
+
+TheSecond là hệ thống thương mại điện tử hướng đến việc mua bán các thiết bị điện tử đã qua sử dụng. Cơ sở dữ liệu quản lý người dùng, quản trị viên, sản phẩm, danh mục, giỏ hàng, đơn hàng, thanh toán, địa chỉ nhận hàng, đánh giá và danh sách yêu thích.
+
+Cơ sở dữ liệu: \code{thesecond}. Số bảng: 13. Hệ quản trị được thể hiện trong tệp: MariaDB 10.4.32.
+
+Nói đơn giản, cơ sở dữ liệu này là nơi cửa hàng ``ghi nhớ'' mọi thứ cần thiết: ai là khách, cửa hàng đang bán gì, khách bỏ gì vào giỏ, đã đặt đơn nào, trả tiền ra sao và đánh giá thế nào. Để dễ hình dung, nhóm chia 13 bảng thành 5 nhóm:
+
+\begin{itemize}
+    \item \textbf{Tài khoản:} \code{users}, \code{admin}, \code{addresses}. Lưu thông tin khách hàng, tài khoản quản trị và địa chỉ nhận hàng.
+    \item \textbf{Sản phẩm:} \code{categories}, \code{products}, \code{product\_images}. Lưu danh mục, thông tin từng sản phẩm và hình ảnh của sản phẩm.
+    \item \textbf{Giỏ hàng:} \code{carts}, \code{cart\_items}. Lưu giỏ hàng của từng người và những món đang nằm trong giỏ.
+    \item \textbf{Đơn hàng và thanh toán:} \code{orders}, \code{order\_items}, \code{payments}. Lưu đơn đã đặt, các món trong đơn và tình trạng thanh toán.
+    \item \textbf{Tương tác của khách:} \code{product\_reviews}, \code{wishlists}. Lưu đánh giá và danh sách sản phẩm yêu thích.
+\end{itemize}
+
+Riêng bảng \code{admin} thì đứng một mình, không nối với bảng nào. Ý của nhóm là tách tài khoản quản trị ra khỏi tài khoản khách hàng để hai bên không bị lẫn vào nhau. Vì vậy ở phần quan hệ bên dưới sẽ không có bảng này.
+
+\section{Danh sách các bảng}
+
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|C{1.1cm}|L{3.8cm}|L{9.5cm}|}
+\hline
+\textbf{STT} & \textbf{Tên bảng} & \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên bảng} & \textbf{Chức năng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Danh sách các bảng trong cơ sở dữ liệu}
+\label{tab:danh_sach_bang}
+\endlastfoot
+1 & \code{users} & Quản lý tài khoản người dùng, người mua và người bán. \\ \hline
+2 & \code{admin} & Quản lý tài khoản quản trị viên và nhân sự hỗ trợ. \\ \hline
+3 & \code{categories} & Quản lý danh mục sản phẩm. \\ \hline
+4 & \code{products} & Lưu thông tin sản phẩm được đăng bán. \\ \hline
+5 & \code{product\_images} & Lưu các hình ảnh của sản phẩm. \\ \hline
+6 & \code{carts} & Quản lý giỏ hàng của người dùng. \\ \hline
+7 & \code{cart\_items} & Chi tiết sản phẩm và số lượng trong giỏ hàng. \\ \hline
+8 & \code{addresses} & Quản lý địa chỉ nhận hàng của người dùng. \\ \hline
+9 & \code{orders} & Lưu thông tin đơn hàng. \\ \hline
+10 & \code{order\_items} & Chi tiết các sản phẩm thuộc đơn hàng. \\ \hline
+11 & \code{payments} & Theo dõi giao dịch và trạng thái thanh toán. \\ \hline
+12 & \code{product\_reviews} & Quản lý đánh giá sản phẩm. \\ \hline
+13 & \code{wishlists} & Quản lý danh sách sản phẩm yêu thích. \\ \hline
+\end{longtable}
+}
+
+\section{Đặc tả chi tiết các bảng}
+
+\subsection{Bảng \code{addresses}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý địa chỉ nhận hàng của người dùng.}
+\label{tab:addresses}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{user\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã người dùng liên quan. \\ \hline
+3 & \code{receiver\_name} & \code{varchar(100) NOT NULL} & & Tên người nhận hàng. \\ \hline
+4 & \code{receiver\_phone} & \code{varchar(20) NOT NULL} & & Số điện thoại người nhận. \\ \hline
+5 & \code{address\_line} & \code{text NOT NULL} & & Địa chỉ chi tiết. \\ \hline
+6 & \code{ward} & \code{varchar(100) DEFAULT NULL} & & Phường/xã. \\ \hline
+7 & \code{district} & \code{varchar(100) DEFAULT NULL} & & Quận/huyện. \\ \hline
+8 & \code{city} & \code{varchar(100) NOT NULL} & & Tỉnh/thành phố. \\ \hline
+9 & \code{is\_default} & \code{tinyint(1) NOT NULL DEFAULT 0} & & Xác định địa chỉ mặc định. \\ \hline
+10 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+11 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{admin}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý tài khoản quản trị viên và nhân sự hỗ trợ.}
+\label{tab:admin}
+\endlastfoot
+1 & \code{admin\_id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã quản trị viên. \\ \hline
+2 & \code{ho\_ten} & \code{varchar(100) NOT NULL} & & Họ tên quản trị viên. \\ \hline
+3 & \code{email} & \code{varchar(150) NOT NULL} & UNIQUE & Địa chỉ email tài khoản. \\ \hline
+4 & \code{so\_dien\_thoai} & \code{varchar(15) DEFAULT NULL} & & Số điện thoại quản trị viên. \\ \hline
+5 & \code{mat\_khau} & \code{varchar(255) NOT NULL} & & Mật khẩu quản trị viên đã được mã hóa/băm. \\ \hline
+6 & \code{chuc\_vu} & \code{varchar(50) NOT NULL DEFAULT 'admin'} & & Chức vụ/quyền hạn nghiệp vụ. \\ \hline
+7 & \code{trang\_thai} & \code{enum('Active','Locked') NOT NULL DEFAULT 'Active'} & & Trạng thái tài khoản quản trị. \\ \hline
+8 & \code{ngay\_tao} & \code{datetime NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo tài khoản. \\ \hline
+9 & \code{ngay\_cap\_nhat} & \code{datetime NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật tài khoản. \\ \hline
+\end{longtable}
+}
+
+\clearpage
+\subsection{Bảng \code{carts}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý giỏ hàng của người dùng.}
+\label{tab:carts}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{user\_id} & \code{int(10) UNSIGNED NOT NULL} & UNIQUE, FK & Mã người dùng liên quan. \\ \hline
+3 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+4 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{cart\_items}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Chi tiết sản phẩm và số lượng trong giỏ hàng.}
+\label{tab:cart_items}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{cart\_id} & \code{int(10) UNSIGNED NOT NULL} & UNIQUE, FK & Mã giỏ hàng. \\ \hline
+3 & \code{product\_id} & \code{int(10) UNSIGNED NOT NULL} & UNIQUE, FK & Mã sản phẩm. \\ \hline
+4 & \code{quantity} & \code{int(10) UNSIGNED NOT NULL DEFAULT 1} & & Số lượng sản phẩm. \\ \hline
+5 & \code{price} & \code{decimal(15,2) NOT NULL} & & Giá bán. \\ \hline
+6 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+7 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\clearpage
+\subsection{Bảng \code{categories}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý danh mục sản phẩm.}
+\label{tab:categories}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{name} & \code{varchar(100) NOT NULL} & & Tên đối tượng. \\ \hline
+3 & \code{slug} & \code{varchar(120) NOT NULL} & UNIQUE & Chuỗi định danh thân thiện với URL. \\ \hline
+4 & \code{description} & \code{text DEFAULT NULL} & & Mô tả đối tượng. \\ \hline
+5 & \code{image} & \code{varchar(500) DEFAULT NULL} & & Đường dẫn hình ảnh. \\ \hline
+6 & \code{status} & \code{enum('active','inactive') NOT NULL DEFAULT 'active'} & & Trạng thái hoạt động của đối tượng. \\ \hline
+7 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+8 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{orders}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Lưu thông tin đơn hàng.}
+\label{tab:orders}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{user\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã người dùng liên quan. \\ \hline
+3 & \code{order\_code} & \code{varchar(30) NOT NULL} & UNIQUE & Mã đơn hàng hiển thị/tra cứu. \\ \hline
+4 & \code{receiver\_name} & \code{varchar(100) NOT NULL} & & Tên người nhận hàng. \\ \hline
+5 & \code{receiver\_phone} & \code{varchar(20) NOT NULL} & & Số điện thoại người nhận. \\ \hline
+6 & \code{shipping\_address} & \code{text NOT NULL} & & Địa chỉ giao hàng. \\ \hline
+7 & \code{subtotal} & \code{decimal(15,2) NOT NULL DEFAULT 0.00} & & Thành tiền trước các khoản điều chỉnh. \\ \hline
+8 & \code{shipping\_fee} & \code{decimal(15,2) NOT NULL DEFAULT 0.00} & & Phí vận chuyển. \\ \hline
+9 & \code{discount} & \code{decimal(15,2) NOT NULL DEFAULT 0.00} & & Khoản giảm giá. \\ \hline
+10 & \code{total\_amount} & \code{decimal(15,2) NOT NULL DEFAULT 0.00} & & Tổng tiền đơn hàng. \\ \hline
+11 & \code{payment\_method} & \code{enum('cod','bank\_transfer', 'momo','vnpay') NOT NULL DEFAULT 'cod'} & & Phương thức thanh toán. \\ \hline
+12 & \code{payment\_status} & \code{enum('pending','paid','failed', 'refunded') NOT NULL DEFAULT 'pending'} & & Trạng thái thanh toán. \\ \hline
+13 & \code{order\_status} & \code{enum('pending','confirmed', 'processing','shipping', 'delivered','cancelled', 'returned') NOT NULL DEFAULT 'pending'} & & Trạng thái xử lý đơn hàng. \\ \hline
+14 & \code{note} & \code{text DEFAULT NULL} & & Ghi chú cho đơn hàng. \\ \hline
+15 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+16 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{order\_items}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Chi tiết các sản phẩm thuộc đơn hàng.}
+\label{tab:order_items}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{order\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã đơn hàng. \\ \hline
+3 & \code{product\_id} & \code{int(10) UNSIGNED DEFAULT NULL} & FK & Mã sản phẩm. \\ \hline
+4 & \code{product\_name} & \code{varchar(255) NOT NULL} & & Thuộc tính của đối tượng được quản lý. \\ \hline
+5 & \code{sku} & \code{varchar(50) DEFAULT NULL} & & Mã định danh sản phẩm. \\ \hline
+6 & \code{quantity} & \code{int(10) UNSIGNED NOT NULL DEFAULT 1} & & Số lượng sản phẩm. \\ \hline
+7 & \code{unit\_price} & \code{decimal(15,2) NOT NULL} & & Đơn giá tại thời điểm phát sinh giao dịch. \\ \hline
+8 & \code{subtotal} & \code{decimal(15,2) NOT NULL} & & Thành tiền trước các khoản điều chỉnh. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{payments}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Theo dõi giao dịch và trạng thái thanh toán.}
+\label{tab:payments}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{order\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã đơn hàng. \\ \hline
+3 & \code{transaction\_code} & \code{varchar(100) DEFAULT NULL} & UNIQUE & Mã giao dịch thanh toán. \\ \hline
+4 & \code{payment\_method} & \code{enum('cod','bank\_transfer', 'momo','vnpay') NOT NULL} & & Phương thức thanh toán. \\ \hline
+5 & \code{amount} & \code{decimal(15,2) NOT NULL} & & Số tiền thanh toán. \\ \hline
+6 & \code{status} & \code{enum('pending','success', 'failed','refunded') NOT NULL DEFAULT 'pending'} & & Trạng thái hoạt động của đối tượng. \\ \hline
+7 & \code{paid\_at} & \code{timestamp NULL DEFAULT NULL} & & Thời điểm thanh toán. \\ \hline
+8 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+9 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{products}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Lưu thông tin sản phẩm được đăng bán.}
+\label{tab:products}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{seller\_id} & \code{int(10) UNSIGNED DEFAULT NULL} & FK & Mã người dùng đóng vai trò người bán. \\ \hline
+3 & \code{category\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã danh mục sản phẩm. \\ \hline
+4 & \code{sku} & \code{varchar(50) NOT NULL} & UNIQUE & Mã định danh sản phẩm. \\ \hline
+5 & \code{name} & \code{varchar(255) NOT NULL} & & Tên đối tượng. \\ \hline
+6 & \code{description} & \code{text DEFAULT NULL} & & Mô tả đối tượng. \\ \hline
+7 & \code{specifications} & \code{longtext CHARACTER SET utf8mb4 COLLATE utf8mb4\_bin DEFAULT NULL CHECK (json\_valid(\char96{}specifications\char96{}))} & & Thông số kỹ thuật sản phẩm. \\ \hline
+8 & \code{price} & \code{decimal(15,2) NOT NULL} & & Giá bán. \\ \hline
+9 & \code{condition\_type} & \code{enum('like\_new','excellent', 'good','fair','poor') NOT NULL DEFAULT 'good'} & & Tình trạng sản phẩm. \\ \hline
+10 & \code{stock} & \code{int(10) UNSIGNED NOT NULL DEFAULT 1} & & Số lượng tồn kho. \\ \hline
+11 & \code{status} & \code{enum('available','sold\_out', 'hidden') NOT NULL DEFAULT 'available'} & & Trạng thái hoạt động của đối tượng. \\ \hline
+12 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+13 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{product\_images}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Lưu các hình ảnh của sản phẩm.}
+\label{tab:product_images}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{product\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã sản phẩm. \\ \hline
+3 & \code{image\_url} & \code{varchar(500) NOT NULL} & & Đường dẫn hình ảnh sản phẩm. \\ \hline
+4 & \code{is\_primary} & \code{tinyint(1) NOT NULL DEFAULT 0} & & Xác định hình ảnh chính. \\ \hline
+5 & \code{sort\_order} & \code{int(10) UNSIGNED NOT NULL DEFAULT 0} & & Thứ tự hiển thị hình ảnh. \\ \hline
+6 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{product\_reviews}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý đánh giá sản phẩm.}
+\label{tab:product_reviews}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{product\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã sản phẩm. \\ \hline
+3 & \code{user\_id} & \code{int(10) UNSIGNED NOT NULL} & FK & Mã người dùng liên quan. \\ \hline
+4 & \code{order\_id} & \code{int(10) UNSIGNED DEFAULT NULL} & FK & Mã đơn hàng. \\ \hline
+5 & \code{rating} & \code{tinyint(3) UNSIGNED NOT NULL} & & Điểm đánh giá sản phẩm. \\ \hline
+6 & \code{comment} & \code{text DEFAULT NULL} & & Nội dung đánh giá. \\ \hline
+7 & \code{status} & \code{enum('visible','hidden') NOT NULL DEFAULT 'visible'} & & Trạng thái hoạt động của đối tượng. \\ \hline
+8 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+9 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{users}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý tài khoản người dùng, người mua và người bán.}
+\label{tab:users}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{full\_name} & \code{varchar(100) NOT NULL} & & Họ và tên người dùng. \\ \hline
+3 & \code{email} & \code{varchar(150) NOT NULL} & UNIQUE & Địa chỉ email tài khoản. \\ \hline
+4 & \code{password} & \code{varchar(255) NOT NULL} & & Mật khẩu đã được lưu dưới dạng mã hóa/băm. \\ \hline
+5 & \code{phone} & \code{varchar(20) DEFAULT NULL} & & Số điện thoại. \\ \hline
+6 & \code{avatar} & \code{varchar(500) DEFAULT NULL} & & Đường dẫn ảnh đại diện. \\ \hline
+7 & \code{date\_of\_birth} & \code{date DEFAULT NULL} & & Ngày sinh. \\ \hline
+8 & \code{role} & \code{enum('user') NOT NULL DEFAULT 'user'} & & Vai trò tài khoản trong hệ thống. \\ \hline
+9 & \code{status} & \code{enum('active','inactive', 'blocked') NOT NULL DEFAULT 'active'} & & Trạng thái hoạt động của đối tượng. \\ \hline
+10 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+11 & \code{updated\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp() ON UPDATE current\_timestamp()} & & Thời điểm cập nhật bản ghi. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảng \code{wishlists}}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|C{0.9cm}|L{2.9cm}|L{5.0cm}|C{1.8cm}|L{3.4cm}|}
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu / ràng buộc} & \textbf{Khóa} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Quản lý danh sách sản phẩm yêu thích.}
+\label{tab:wishlists}
+\endlastfoot
+1 & \code{id} & \code{int(10) UNSIGNED NOT NULL} & PK & Mã định danh bản ghi. \\ \hline
+2 & \code{user\_id} & \code{int(10) UNSIGNED NOT NULL} & UNIQUE, FK & Mã người dùng liên quan. \\ \hline
+3 & \code{product\_id} & \code{int(10) UNSIGNED NOT NULL} & UNIQUE, FK & Mã sản phẩm. \\ \hline
+4 & \code{created\_at} & \code{timestamp NOT NULL DEFAULT current\_timestamp()} & & Thời điểm tạo bản ghi. \\ \hline
+\end{longtable}
+}
+
+\section{Đặc tả khóa và quan hệ}
+
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|L{3.6cm}|L{3.3cm}|L{3.3cm}|L{3.8cm}|}
+\hline
+\textbf{Bảng con} & \textbf{Thuộc tính FK} & \textbf{Bảng cha} & \textbf{Thuộc tính được tham chiếu} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Bảng con} & \textbf{Thuộc tính FK} & \textbf{Bảng cha} & \textbf{Thuộc tính được tham chiếu} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Đặc tả khóa và quan hệ}
+\label{tab:khoa_quan_he}
+\endlastfoot
+\code{addresses} & \code{user\_id} & \code{users} & \code{id} \\ \hline
+\code{carts} & \code{user\_id} & \code{users} & \code{id} \\ \hline
+\code{cart\_items} & \code{cart\_id} & \code{carts} & \code{id} \\ \hline
+\code{cart\_items} & \code{product\_id} & \code{products} & \code{id} \\ \hline
+\code{orders} & \code{user\_id} & \code{users} & \code{id} \\ \hline
+\code{order\_items} & \code{order\_id} & \code{orders} & \code{id} \\ \hline
+\code{order\_items} & \code{product\_id} & \code{products} & \code{id} \\ \hline
+\code{payments} & \code{order\_id} & \code{orders} & \code{id} \\ \hline
+\code{products} & \code{category\_id} & \code{categories} & \code{id} \\ \hline
+\code{products} & \code{seller\_id} & \code{users} & \code{id} \\ \hline
+\code{product\_images} & \code{product\_id} & \code{products} & \code{id} \\ \hline
+\code{product\_reviews} & \code{order\_id} & \code{orders} & \code{id} \\ \hline
+\code{product\_reviews} & \code{product\_id} & \code{products} & \code{id} \\ \hline
+\code{product\_reviews} & \code{user\_id} & \code{users} & \code{id} \\ \hline
+\code{wishlists} & \code{product\_id} & \code{products} & \code{id} \\ \hline
+\code{wishlists} & \code{user\_id} & \code{users} & \code{id} \\ \hline
+\end{longtable}
+}
+
+Các khóa ngoại được xác định từ phần \code{ALTER TABLE} trong tệp SQL. Các quan hệ dưới đây mô tả hướng liên kết giữa bảng cha và bảng con.
+
+Ngoài chuyện bảng nào nối với bảng nào, mỗi khóa ngoại còn kèm theo quy định xóa và cập nhật. Phần này dễ bị bỏ qua nhưng thực ra lại quyết định chuyện gì xảy ra khi một bản ghi ở bảng cha bị xóa, nên nhóm ghi rõ ra đây:
+
+\begin{itemize}
+    \item \textbf{Xóa kèm theo (\code{ON DELETE CASCADE}):} \code{addresses}, \code{carts}, \code{cart\_items}, \code{order\_items} (theo đơn), \code{payments}, \code{product\_images}, \code{product\_reviews} và \code{wishlists}. Ví dụ xóa một người dùng thì địa chỉ, giỏ hàng và danh sách yêu thích của người đó cũng bị xóa theo, không để lại dữ liệu mồ côi.
+    \item \textbf{Xóa thì để trống (\code{ON DELETE SET NULL}):} \code{products.seller\_id}, \code{order\_items.product\_id} và \code{product\_reviews.order\_id}. Đây là chỗ quan trọng: khi một sản phẩm bị xóa, dòng chi tiết đơn hàng cũ không mất đi mà chỉ mất liên kết, còn tên, mã SKU và giá lúc mua vẫn được giữ nguyên nên đơn hàng cũ vẫn đọc được bình thường.
+    \item \textbf{Không cho xóa:} \code{orders.user\_id} chỉ có \code{ON UPDATE CASCADE} chứ không có \code{ON DELETE}, nghĩa là không thể xóa một người dùng đang có đơn hàng. Vì vậy khi cần ngưng một tài khoản, hệ thống chuyển trạng thái sang \code{blocked} thay vì xóa hẳn.
+    \item \textbf{Cập nhật kèm theo (\code{ON UPDATE CASCADE}):} tất cả các khóa ngoại đều có, nên nếu khóa chính của bảng cha đổi thì các bảng con tự đổi theo.
+\end{itemize}
+
+Bảng~\ref{tab:khoa_quan_he} chỉ cho biết bảng nào nối với bảng nào. Để nhìn cho dễ, nhóm vẽ thêm sơ đồ quan hệ ở Hình~\ref{fig:erd}. Cách đọc sơ đồ này khá đơn giản:
+
+\begin{itemize}
+    \item Mỗi hộp là một bảng. Trong hộp chỉ ghi khóa chính (PK), khóa ngoại (FK) và vài cột chính; danh sách đầy đủ các cột đã có ở mục 2.3.
+    \item Đường nối giữa hai hộp là một quan hệ. Đầu có một gạch là phía ``một'', đầu có chân chim (ba nhánh) là phía ``nhiều''. Ví dụ \code{users} nối với \code{orders} nghĩa là một người dùng có thể có nhiều đơn hàng.
+    \item Màu của hộp cho biết bảng thuộc nhóm nào: xanh dương là tài khoản, xanh lá là sản phẩm, cam là giỏ hàng, tím là đơn hàng và thanh toán, hồng là đánh giá và yêu thích.
+    \item Bảng \code{admin} đứng một mình nên nằm tách ra ở góc trên bên phải.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{hinh_2_1_erd.png}
+    \caption{Sơ đồ quan hệ giữa các bảng trong cơ sở dữ liệu}
+    \label{fig:erd}
+\end{figure}
+
+Các quan hệ trong sơ đồ được giải thích lại bằng lời ở Bảng~\ref{tab:mo_ta_quan_he}.
+
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|L{4.2cm}|C{1.5cm}|L{8.5cm}|}
+\hline
+\textbf{Quan hệ} & \textbf{Kiểu} & \textbf{Ý nghĩa} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Quan hệ} & \textbf{Kiểu} & \textbf{Ý nghĩa} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Mô tả các mối quan hệ giữa các bảng}
+\label{tab:mo_ta_quan_he}
+\endlastfoot
+\code{users} -- \code{addresses} & 1 -- n & Một người dùng có thể lưu nhiều địa chỉ nhận hàng. \\ \hline
+\code{users} -- \code{carts} & 1 -- 1 & Mỗi người dùng chỉ có một giỏ hàng. \\ \hline
+\code{carts} -- \code{cart\_items} & 1 -- n & Một giỏ hàng chứa nhiều dòng sản phẩm. \\ \hline
+\code{users} -- \code{orders} & 1 -- n & Một người dùng có thể đặt nhiều đơn hàng. \\ \hline
+\code{orders} -- \code{order\_items} & 1 -- n & Một đơn hàng gồm nhiều dòng sản phẩm. \\ \hline
+\code{orders} -- \code{payments} & 1 -- n & Thanh toán gắn với đơn hàng. Một đơn có thể có nhiều lần giao dịch, ví dụ thanh toán lỗi rồi thử lại. \\ \hline
+\code{categories} -- \code{products} & 1 -- n & Một danh mục có nhiều sản phẩm, mỗi sản phẩm thuộc một danh mục. \\ \hline
+\code{users} -- \code{products} & 1 -- n & Người bán (\code{seller\_id}) có thể đăng nhiều sản phẩm. \\ \hline
+\code{products} -- \code{product\_images} & 1 -- n & Một sản phẩm có nhiều hình ảnh. \\ \hline
+\code{products} -- \code{cart\_items}, \code{order\_items} & 1 -- n & Một sản phẩm có thể nằm trong giỏ hàng và đơn hàng của nhiều người. \\ \hline
+\code{users}, \code{products} -- \code{wishlists} & 1 -- n & Danh sách yêu thích nối người dùng với sản phẩm; mỗi người có thể yêu thích nhiều sản phẩm. \\ \hline
+\code{users}, \code{products}, \code{orders} -- \code{product\_reviews} & 1 -- n & Đánh giá gắn với người viết, sản phẩm được đánh giá và đơn đã mua (\code{order\_id} có thể để trống). \\ \hline
+\end{longtable}
+}
+
+Có hai chỗ hơi đặc biệt trong các quan hệ trên. Thứ nhất, \code{users} và \code{carts} là quan hệ một -- một, vì mỗi người chỉ có một giỏ hàng. Thứ hai, trong \code{cart\_items} và \code{wishlists}, mỗi sản phẩm chỉ có một dòng cho mỗi giỏ (hoặc mỗi người). Vì vậy khi thêm lại một sản phẩm đã có trong giỏ, hệ thống cộng dồn số lượng chứ không tạo thêm dòng mới.
+
+\section{Luồng dữ liệu nghiệp vụ chính}
+
+\textbf{Quản lý tài khoản:} \code{users} $\rightarrow$ \code{addresses} / \code{carts} / \code{wishlists} / \code{product\_reviews} / \code{orders}
+
+\textbf{Quản lý sản phẩm:} \code{users} (seller) $\rightarrow$ \code{products} $\rightarrow$ \code{categories} và \code{product\_images}
+
+\textbf{Giỏ hàng:} \code{users} $\rightarrow$ \code{carts} $\rightarrow$ \code{cart\_items} $\rightarrow$ \code{products}
+
+\textbf{Đặt hàng:} \code{users} $\rightarrow$ \code{orders} $\rightarrow$ \code{order\_items} $\rightarrow$ \code{products}
+
+\textbf{Thanh toán:} \code{orders} $\rightarrow$ \code{payments}
+
+\textbf{Đánh giá:} \code{users} + \code{orders} + \code{products} $\rightarrow$ \code{product\_reviews}
+
+\section{Quy tắc nghiệp vụ thể hiện trong cơ sở dữ liệu}
+
+\begin{itemize}
+    \item Mỗi người dùng có thể có nhiều địa chỉ và có thể đánh dấu một địa chỉ làm mặc định.
+    \item Mỗi người dùng có thể có một giỏ hàng và giỏ hàng chứa nhiều sản phẩm thông qua \code{cart\_items}.
+    \item Một sản phẩm thuộc một danh mục và có thể có nhiều hình ảnh.
+    \item Người bán được biểu diễn thông qua \code{seller\_id} trong bảng \code{products}, liên kết với \code{users}.
+    \item Một đơn hàng thuộc về một người dùng và có nhiều dòng chi tiết trong \code{order\_items}.
+    \item Thanh toán được liên kết với đơn hàng thông qua \code{order\_id}.
+    \item Đánh giá sản phẩm liên kết đồng thời người dùng, sản phẩm và đơn hàng.
+    \item Danh sách yêu thích liên kết người dùng với sản phẩm.
+    \item Các trường thời gian \code{created\_at}/\code{updated\_at} hỗ trợ theo dõi lịch sử tạo và cập nhật dữ liệu.
+\end{itemize}
+
+\section{Nhận xét về thiết kế dữ liệu}
+
+Cấu trúc dữ liệu được phân tách thành các nhóm chức năng tương đối rõ ràng: tài khoản, sản phẩm, giỏ hàng, đơn hàng và thanh toán. Việc sử dụng các bảng chi tiết như \code{cart\_items} và \code{order\_items} giúp mô hình hóa quan hệ nhiều--nhiều giữa giao dịch và sản phẩm, đồng thời tránh lặp dữ liệu.
+
+Bảng \code{order\_items} lưu \code{product\_name}, \code{sku} và \code{unit\_price} tại thời điểm đặt hàng. Cách thiết kế này cho phép bảo toàn thông tin giao dịch ngay cả khi tên, mã hoặc giá sản phẩm được thay đổi về sau.
+
+Ngoài hai ý trên, nhóm thấy còn một số lựa chọn thiết kế đáng nói:
+
+\begin{itemize}
+    \item \textbf{Tiền dùng kiểu \code{decimal(15,2)}.} Các cột giá, phí vận chuyển, giảm giá và tổng tiền đều dùng kiểu này nên không bị sai số làm tròn như kiểu số thực.
+    \item \textbf{Trạng thái dùng \code{enum}.} Ví dụ \code{order\_status} chỉ nhận 7 giá trị từ \code{pending} đến \code{returned}, còn \code{condition\_type} chỉ nhận 5 mức từ \code{like\_new} đến \code{poor}. Nhờ vậy dữ liệu không bị nhập lung tung, giao diện cũng dễ hiển thị nhãn theo màu.
+    \item \textbf{Thông số kỹ thuật lưu dạng JSON.} Cột \code{specifications} trong bảng \code{products} lưu dữ liệu JSON. Mỗi loại thiết bị có thông số khác nhau (laptop có RAM, ổ cứng, còn tai nghe thì không), nên cách này khỏi phải thêm cột cho từng loại.
+    \item \textbf{Mật khẩu chỉ lưu bản băm.} Cột \code{password} của \code{users} và \code{mat\_khau} của \code{admin} đều lưu chuỗi đã băm, không lưu mật khẩu gốc.
+    \item \textbf{Có đánh chỉ mục cho các cột hay dùng để lọc.} Trong tệp SQL, ngoài khóa chính và khóa ngoại, nhóm còn tạo thêm các chỉ mục như \code{idx\_products\_status}, \code{idx\_products\_price}, \code{idx\_orders\_status} hay \code{idx\_orders\_created\_at}. Đây đều là những cột mà website lọc và sắp xếp liên tục (lọc sản phẩm đang bán, sắp theo giá, lọc đơn theo trạng thái, thống kê theo ngày), nên đánh chỉ mục sẵn sẽ giúp truy vấn nhanh hơn khi dữ liệu nhiều lên.
+    \item \textbf{Khóa duy nhất trên cặp cột.} \code{cart\_items} có ràng buộc duy nhất trên (\code{cart\_id}, \code{product\_id}) và \code{wishlists} có ràng buộc duy nhất trên (\code{user\_id}, \code{product\_id}). Nhờ vậy một sản phẩm chỉ nằm đúng một dòng trong mỗi giỏ hàng hoặc mỗi danh sách yêu thích, không bị nhân đôi khi người dùng bấm thêm nhiều lần.
+\end{itemize}

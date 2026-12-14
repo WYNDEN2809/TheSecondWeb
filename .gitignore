@@ -1,0 +1,30 @@
+# Hệ điều hành & Trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Biến môi trường & Nhật ký
+.env
+*.log
+
+# File tạm khi biên dịch LaTeX (giữ lại report/main.pdf)
+report/*.aux
+report/*.fdb_latexmk
+report/*.fls
+report/*.lof
+report/*.log
+report/*.lot
+report/*.out
+report/*.synctex.gz
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.nav
+report/*.snm
+report/*.vrb
+report/chapters/*.aux

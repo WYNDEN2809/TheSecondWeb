@@ -1,0 +1,51 @@
+\newgeometry{top=2.0cm,bottom=2.0cm,left=2.2cm,right=2.2cm}
+\begin{titlepage}
+% Khung viền đôi cho trang bìa
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=2pt]
+        ($(current page.north west)+(1.5cm,-1.5cm)$)
+        rectangle
+        ($(current page.south east)+(-1.5cm,1.5cm)$);
+    \draw[line width=0.8pt]
+        ($(current page.north west)+(1.68cm,-1.68cm)$)
+        rectangle
+        ($(current page.south east)+(-1.68cm,1.68cm)$);
+\end{tikzpicture}
+
+\begin{center}
+    {\fontsize{13}{16}\selectfont BỘ GIAO THÔNG VẬN TẢI}\\[4pt]
+    {\fontsize{13.5}{16}\selectfont \textbf{TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH}}\\[4pt]
+    {\fontsize{13}{16}\selectfont \textbf{Viện Công nghệ thông tin và Điện, Điện tử}}\\[6pt]
+    {\fontsize{12}{14}\selectfont -----o0o-----}\\[16pt]
+
+    \includegraphics[width=0.46\textwidth]{logo_uth.png}\\[32pt]
+
+    {\fontsize{16}{20}\selectfont \textbf{ĐỒ ÁN MÔN HỌC}}\\[8pt]
+    {\fontsize{16}{20}\selectfont \textbf{LẬP TRÌNH WEB}}\\[28pt]
+
+    {\color[RGB]{192,0,0}\fontsize{18}{24}\selectfont \textbf{TÊN ĐỀ TÀI}}\\[10pt]
+    {\color[RGB]{192,0,0}\fontsize{18}{24}\selectfont \textbf{LẬP TRÌNH WEBSITE}}\\[8pt]
+    {\color[RGB]{192,0,0}\fontsize{18}{24}\selectfont \textbf{BÁN HÀNG ĐỒ ĐIỆN TỬ CŨ}}\\[32pt]
+\end{center}
+
+\begin{center}
+    \begin{tabular}{@{}p{7.2cm}p{7.2cm}@{}}
+        \textbf{GVHD: Trần Anh Quân} & \\[10pt]
+        \textbf{LỚP: 012012103104} & \textbf{NHÓM: 12} \\[14pt]
+        & \textbf{SVTH:} \\[6pt]
+        & Nguyễn Hoàng Khang \\[5pt]
+        & Nguyễn Huỳnh Đăng Khoa \\[5pt]
+        & Nguyễn Thị Ngọc Hân \\[5pt]
+        & Nguyễn Đặng Hoàng Danh \\[5pt]
+        & Võ Tấn Hiếu \\
+    \end{tabular}
+\end{center}
+
+\vfill
+
+\begin{center}
+    {\fontsize{13}{16}\selectfont Tp. Hồ Chí Minh, ngày 21 tháng 09 năm 2026}
+\end{center}
+\vspace{0.5cm}
+\end{titlepage}
+\restoregeometry
