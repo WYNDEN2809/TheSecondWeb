@@ -1,0 +1,205 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ===== Font & Ngôn ngữ (biên dịch bằng XeLaTeX hoặc LuaLaTeX) =====
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+}{
+    \setmainfont{TeX Gyre Termes}
+}
+\IfFontExistsTF{Consolas}{
+    \setmonofont[Scale=0.82]{Consolas}
+}{
+    \setmonofont[Scale=0.82]{DejaVu Sans Mono}
+}
+
+% ===== Bố cục trang & Giãn dòng =====
+\usepackage[
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3.2cm,
+    right=2.2cm
+]{geometry}
+\linespread{1.3}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{4pt}
+
+% ===== Đồ họa, Bảng biểu, Hộp thoại & Mã nguồn =====
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage[hidelinks, unicode]{hyperref}
+
+% ===== Việt hóa tên các mục =====
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{MỤC LỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{MỤC LỤC BẢNG}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% ===== Đánh số & Định dạng Caption (không phụ thuộc gói ngoài) =====
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\small\itshape #1.\ #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    \begin{center}\small\itshape #1.\ #2\end{center}\par
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+% Tùy chỉnh caption cho longtable đồng bộ kiểu chữ nghiêng
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \centering\small\itshape
+    #1{#2.\ }#3%
+    \endgraf\vskip\baselineskip}%
+  \hss}}}
+\makeatother
+
+% ===== Hiển thị mục lục đến mức subsubsection (ví dụ 2.3.1, 3.1.1) =====
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% ===== Định dạng tiêu đề Chương / Mục =====
+\newcommand{\RomNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\titleformat{\chapter}[block]
+    {\centering\bfseries\fontsize{15}{18}\selectfont}
+    {CHƯƠNG \RomNum{\value{chapter}}.\ }
+    {0pt}
+    {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+
+\titleformat{\section}
+    {\bfseries\fontsize{13.5}{16}\selectfont}
+    {\thesection.\ }
+    {0pt}
+    {}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+    {\bfseries\itshape\fontsize{13}{15.5}\selectfont}
+    {\thesubsection.\ }
+    {0pt}
+    {}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+    {\bfseries\itshape\fontsize{13}{15.5}\selectfont}
+    {\thesubsubsection.\ }
+    {0pt}
+    {}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+% ===== Định dạng danh sách gạch đầu dòng =====
+\setlist[itemize]{
+    label=--,
+    leftmargin=1.2cm,
+    itemsep=3pt,
+    topsep=4pt,
+    parsep=0pt
+}
+
+% ===== Định dạng khối mã nguồn (Listings) =====
+\definecolor{codebg}{RGB}{246,247,249}
+\definecolor{codeframe}{RGB}{195,200,210}
+\definecolor{codecomment}{RGB}{90,110,95}
+\definecolor{codekeyword}{RGB}{25,65,155}
+\definecolor{codestring}{RGB}{150,45,35}
+
+\lstdefinestyle{thesecondcode}{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    framesep=6pt,
+    xleftmargin=6pt,
+    xrightmargin=6pt,
+    basicstyle=\linespread{1.05}\ttfamily\footnotesize,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=4,
+    columns=fullflexible,
+    keepspaces=true,
+    aboveskip=6pt,
+    belowskip=6pt,
+    extendedchars=true
+}
+\lstset{style=thesecondcode}
+
+% ===== Số trang căn giữa phía dưới (mặc định của kiểu plain) =====
+\pagestyle{plain}
+
+% ===== Macro hỗ trợ tên cột/code nội tuyến và bảng đặc tả CSDL =====
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% Kiểu cột căn trái / căn giữa cho longtable
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ===== Bắt đầu tài liệu =====
+\begin{document}
+
+% --- Trang bìa (không đánh số trang) ---
+\pagenumbering{gobble}
+\input{chapters/bia}
+
+% --- Bảng đánh giá mức độ tham gia ---
+\clearpage
+\input{chapters/danh_gia}
+
+% --- Phần mở đầu (đánh số La Mã) ---
+\clearpage
+\pagenumbering{roman}
+
+% Mục lục
+\tableofcontents
+\clearpage
+
+% Mục lục hình ảnh
+\phantomsection
+\addcontentsline{toc}{chapter}{MỤC LỤC HÌNH ẢNH}
+\listoffigures
+\clearpage
+
+% Mục lục bảng
+\phantomsection
+\addcontentsline{toc}{chapter}{MỤC LỤC BẢNG}
+\listoftables
+\clearpage
+
+% Lời mở đầu & Lời cảm ơn
+\input{chapters/loi_mo_dau}
+\clearpage
+\input{chapters/loi_cam_on}
+\clearpage
+
+% --- Nội dung chính (đánh số Ả Rập bắt đầu từ 1) ---
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/chuong1}
+\input{chapters/chuong2}
+\input{chapters/chuong3}
+\input{chapters/chuong4}
+
+\end{document}
