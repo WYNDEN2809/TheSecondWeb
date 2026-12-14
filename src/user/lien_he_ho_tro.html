@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ hỗ trợ – TheSecond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .page-wrap {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+        .page-title {
+            font-size: 26px;
+            font-weight: 900;
+            margin: 0 0 8px;
+        }
+        .page-desc {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 28px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 8px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.06);
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .contact-item:last-child { border-bottom: 0; }
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+        .contact-item strong {
+            display: block;
+            font-size: 14px;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .contact-item span,
+        .contact-item a {
+            font-size: 14px;
+            color: #64748b;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+        .contact-item a:hover { color: #4f46e5; }
+        .hours {
+            margin-top: 16px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.06);
+        }
+        .hours h2 {
+            margin: 0 0 14px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .hours-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+        .hours-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .hours-table tr:last-child td { border-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <h1 class="page-title">Liên hệ hỗ trợ</h1>
+        <p class="page-desc">Đội ngũ TheSecond luôn sẵn sàng hỗ trợ bạn về đơn hàng, sản phẩm và bảo hành.</p>
+
+        <div class="card">
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div>
+                    <strong>Email hỗ trợ</strong>
+                    <a href="mailto:support@thesecond.vn">support@thesecond.vn</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div>
+                    <strong>Hotline</strong>
+                    <a href="tel:19001234">1900 1234</a>
+                    <span style="display:block;font-size:12px;margin-top:2px;">(8:00 – 21:00, cả tuần)</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                    <strong>Địa chỉ</strong>
+                    <span>Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh -  Số 2, Đường Võ Oanh, Q. Bình Thạnh, TP Hồ Chí Minh </span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">💬</div>
+                <div>
+                    <strong>Fanpage / Zalo</strong>
+                    <span>TheSecond Official</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hours">
+            <h2>Giờ làm việc</h2>
+            <table class="hours-table">
+                <tr><td>Thứ 2 – Thứ 6</td><td>8:00 – 21:00</td></tr>
+                <tr><td>Thứ 7</td><td>8:00 – 18:00</td></tr>
+                <tr><td>Chủ nhật</td><td>9:00 – 17:00</td></tr>
+                <tr><td>Ngày lễ</td><td>Theo thông báo</td></tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

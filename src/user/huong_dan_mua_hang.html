@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn mua hàng – TheSecond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .page-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+        .page-title {
+            font-size: 26px;
+            font-weight: 900;
+            margin: 0 0 8px;
+        }
+        .page-desc {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 28px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.06);
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 17px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: #eef2ff;
+            color: #4f46e5;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .card p, .card li {
+            color: #475569;
+            font-size: 14.5px;
+            line-height: 1.7;
+            margin: 0;
+        }
+        .card ul {
+            padding-left: 20px;
+            margin: 8px 0 0;
+        }
+        .card li { margin-bottom: 6px; }
+        .tip {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            font-size: 13.5px;
+            color: #166534;
+        }
+        .warn {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            font-size: 13.5px;
+            color: #9a3412;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <h1 class="page-title">Hướng dẫn mua hàng</h1>
+        <p class="page-desc">Mua thiết bị công nghệ đã qua sử dụng tại TheSecond thật đơn giản, an toàn và minh bạch. Làm theo các bước dưới đây.</p>
+
+        <div class="card">
+            <h2><span class="step">1</span> Tìm & chọn sản phẩm</h2>
+            <ul>
+                <li>Dùng ô <strong>tìm kiếm</strong> trên thanh header (ví dụ: iPhone 13, MacBook Air…).</li>
+                <li>Chọn <strong>danh mục nổi bật</strong> trên trang chủ.</li>
+                <li>Vào trang <strong>Sản phẩm</strong> để xem toàn bộ, lọc theo giá hoặc danh mục.</li>
+            </ul>
+            <p style="margin-top:10px;">Mỗi sản phẩm có thông tin tình trạng, giá, ảnh thật và mô tả. Hãy đọc kỹ trước khi đặt mua.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="step">2</span> Xem chi tiết & thêm vào giỏ</h2>
+            <ul>
+                <li>Nhấn <strong>Xem chi tiết</strong> để xem đầy đủ thông số và hình ảnh.</li>
+                <li>Nhấn <strong>Thêm vào giỏ hàng</strong>.</li>
+                <li>Bạn cần <strong>đăng nhập</strong> để thêm sản phẩm vào giỏ và đặt hàng.</li>
+            </ul>
+            <div class="tip"><strong>Mẹo:</strong> Có thể lưu sản phẩm yêu thích vào Wishlist để mua sau.</div>
+        </div>
+
+        <div class="card">
+            <h2><span class="step">3</span> Kiểm tra giỏ hàng & đặt hàng</h2>
+            <ul>
+                <li>Vào <strong>Giỏ hàng</strong> để xem lại danh sách sản phẩm.</li>
+                <li>Kiểm tra số lượng, tổng tiền rồi nhấn <strong>Đặt hàng</strong>.</li>
+                <li>Điền/xác nhận: họ tên, số điện thoại, địa chỉ nhận hàng.</li>
+                <li>Chọn phương thức thanh toán (COD hoặc chuyển khoản).</li>
+            </ul>
+            <div class="warn"><strong>Lưu ý:</strong> Điền đúng số điện thoại và địa chỉ để đơn hàng được giao nhanh.</div>
+        </div>
+
+        <div class="card">
+            <h2><span class="step">4</span> Theo dõi đơn hàng</h2>
+            <ul>
+                <li>Vào <strong>Hồ sơ → Đơn mua</strong> để xem trạng thái:</li>
+                <li><strong>Chờ xác nhận</strong> → Shop đang kiểm tra đơn.</li>
+                <li><strong>Đã xác nhận / Đang xử lý</strong> → Đang chuẩn bị hàng.</li>
+                <li><strong>Đang giao</strong> → Shipper đang trên đường.</li>
+                <li><strong>Đã giao</strong> → Hoàn tất. Bạn có thể đánh giá sản phẩm.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span class="step">5</span> Nhận hàng & bảo hành</h2>
+            <ul>
+                <li>Kiểm tra ngoại quan và phụ kiện khi nhận hàng.</li>
+                <li>Nếu có vấn đề, liên hệ hỗ trợ trong thời gian quy định.</li>
+                <li>Giữ hóa đơn / mã đơn để được hỗ trợ bảo hành hoặc đổi trả.</li>
+            </ul>
+            <div class="tip"><strong>Cam kết:</strong> Sản phẩm được kiểm tra trước khi giao.</div>
+        </div>
+    </div>
+</body>
+</html>
