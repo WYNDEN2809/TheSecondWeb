@@ -1,0 +1,108 @@
+\chapter{KẾT LUẬN VÀ ĐỊNH HƯỚNG PHÁT TRIỂN}
+
+\section{Kết luận}
+
+\subsection{Kết quả đạt được}
+
+Sau quá trình thực hiện, nhóm đã xây dựng được website TheSecond, một trang thương mại điện tử bán thiết bị điện tử đã qua sử dụng. Website chạy được trọn vẹn từ lúc khách tìm máy cho tới lúc cửa hàng xử lý đơn. Cụ thể:
+
+\begin{itemize}
+    \item \textbf{Cơ sở dữ liệu:} 13 bảng chia thành 5 nhóm (tài khoản, sản phẩm, giỏ hàng, đơn hàng và thanh toán, tương tác của khách). Các khóa ngoại có quy tắc xóa rõ ràng. Bảng \code{order\_items} giữ lại tên, mã SKU và giá tại thời điểm mua, nên đơn hàng cũ vẫn đọc được khi sản phẩm bị sửa hoặc xóa. Thông số kỹ thuật lưu dạng JSON để mỗi loại thiết bị có bộ thông số riêng mà không phải thêm cột.
+    \item \textbf{Phân hệ người dùng (7 trang):} khách xem và tìm sản phẩm, lọc theo danh mục và tình trạng máy, sắp xếp theo giá, xem thông số và đánh giá, thêm giỏ hàng, lưu wishlist, đặt hàng bằng COD hoặc chuyển khoản, rồi theo dõi đơn trong trang tài khoản.
+    \item \textbf{Phân hệ quản trị (đăng nhập và 6 trang):} người quản trị đăng nhập bằng tài khoản riêng, quản lý sản phẩm, danh mục, đơn hàng, khách hàng và xem thống kê doanh thu. Đơn hàng được cập nhật trạng thái theo đúng quy trình.
+    \item \textbf{Kỹ thuật lập trình:} truy vấn qua PDO với câu lệnh chuẩn bị sẵn, đặt hàng trong một transaction, AJAX bằng \code{fetch()}, tách session giữa khách và quản trị, băm mật khẩu bằng \code{password\_hash}, mã CSRF ở bước thanh toán, chống XSS bằng \code{htmlspecialchars}, và kiểm tra quyền sở hữu dữ liệu ở phía máy chủ.
+\end{itemize}
+
+\subsection{Đối chiếu với mục tiêu ban đầu}
+
+Bảng~\ref{tab:doi_chieu_muc_tieu} đối chiếu kết quả thực hiện với các mục tiêu nhóm đã đặt ra ở mục 1.3.
+
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|L{4.5cm}|C{2.4cm}|L{7.3cm}|}
+\hline
+\textbf{Mục tiêu (mục 1.3)} & \textbf{Mức độ} & \textbf{Nhận xét} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mục tiêu (mục 1.3)} & \textbf{Mức độ} & \textbf{Nhận xét} \\
+\hline
+\endhead
+\hline
+\endfoot
+\caption{Đối chiếu kết quả với mục tiêu ban đầu}
+\label{tab:doi_chieu_muc_tieu}
+\endlastfoot
+Website tương đối hoàn chỉnh, dễ dùng, hiển thị tốt trên nhiều màn hình & Đạt & Giao diện thống nhất, có điều chỉnh bố cục theo kích thước màn hình. \\ \hline
+Đủ chức năng cơ bản của một cửa hàng online & Đạt phần lớn & Có sản phẩm, giỏ hàng, đặt hàng, khách hàng, thống kê. Thanh toán mới có COD và chuyển khoản. \\ \hline
+Hiển thị rõ tình trạng máy, bảo hành, hình ảnh thực tế & Đạt một phần & Có 5 mức tình trạng, thông số, chính sách bảo hành. Mỗi sản phẩm mới hiển thị một ảnh chính. \\ \hline
+Tìm kiếm và lọc theo danh mục, mức giá, tình trạng & Đạt phần lớn & Đã lọc theo danh mục, tình trạng và sắp xếp theo giá. Chưa có lọc theo khoảng giá. \\ \hline
+Hỗ trợ quản trị viên vận hành hằng ngày & Đạt & Đủ công cụ quản lý sản phẩm, đơn hàng, khách hàng và thống kê. \\ \hline
+Mở rộng thành nền tảng uy tín về lâu dài & Chưa thực hiện & Đây là hướng phát triển, trình bày ở mục 4.2. \\ \hline
+\end{longtable}
+}
+
+\subsection{Bài học rút ra}
+
+Về kiến thức, nhóm hiểu rõ hơn cách các phần của một trang web khớp với nhau: giao diện gửi yêu cầu, PHP xử lý, cơ sở dữ liệu lưu trữ, rồi kết quả quay ngược về màn hình. Nhiều thứ chỉ thấm khi tự gặp vấn đề. Ví dụ, nhóm chỉ hiểu vì sao cần transaction sau khi hình dung hai người cùng đặt chiếc máy cuối cùng, và chỉ thấy hết tầm quan trọng của việc kiểm tra quyền sở hữu khi tự thử sửa mã dòng giỏ hàng trên trình duyệt.
+
+Về cách làm việc, việc thiết kế cơ sở dữ liệu trước giúp các thành viên viết code song song mà ít bị lệch nhau. Nhóm cũng nhận ra bảo mật nên được tính từ đầu, chứ để đến cuối mới vá thì rất dễ sót.
+
+\subsection{Hạn chế}
+
+Bên cạnh những phần đã làm được, đồ án vẫn còn một số hạn chế:
+
+\begin{itemize}
+    \item Chức năng quên mật khẩu mới dừng ở giao diện minh họa, chưa gửi email hay mã OTP thật.
+    \item Các phương thức \code{momo} và \code{vnpay} đã có trong cơ sở dữ liệu nhưng chưa nối với cổng thanh toán nào. Thanh toán chuyển khoản cũng chưa có cơ chế tự động đối soát.
+    \item Mỗi sản phẩm mới hiển thị một ảnh chính, dù bảng \code{product\_images} đã hỗ trợ nhiều ảnh.
+    \item Bộ lọc chưa có lọc theo khoảng giá.
+    \item Mã CSRF mới áp dụng ở bước đặt hàng, các biểu mẫu khác chưa có.
+    \item Mật khẩu chỉ yêu cầu tối thiểu 6 ký tự.
+    \item Biểu đồ vẽ bằng CSS chỉ dừng ở biểu đồ cột đơn giản.
+    \item Website mới chạy trên môi trường XAMPP cục bộ, chưa triển khai thật và chưa qua kiểm thử với lượng người dùng lớn.
+\end{itemize}
+
+\section{Định hướng phát triển}
+
+\subsection{Hoàn thiện những phần còn dang dở}
+
+Đây là những việc nhóm ưu tiên làm trước vì đã có sẵn nền:
+
+\begin{itemize}
+    \item Gửi email thật cho chức năng quên mật khẩu, và gửi thêm email xác nhận khi đặt hàng hoặc khi trạng thái đơn thay đổi.
+    \item Tích hợp cổng thanh toán (MoMo, VNPay) để trạng thái thanh toán được cập nhật tự động thay vì xử lý thủ công.
+    \item Cho phép tải nhiều ảnh cho mỗi sản phẩm và hiển thị thành thư viện ảnh ở trang chi tiết, tận dụng bảng \code{product\_images} và cột \code{sort\_order}.
+    \item Bổ sung bộ lọc theo khoảng giá để đủ với mục tiêu đã đề ra ở Chương I.
+\end{itemize}
+
+\subsection{Nâng cao bảo mật và độ ổn định}
+
+\begin{itemize}
+    \item Áp dụng mã CSRF cho tất cả biểu mẫu, gồm cả phân hệ quản trị.
+    \item Nâng yêu cầu mật khẩu, giới hạn số lần đăng nhập sai và ghi nhật ký thao tác của quản trị viên.
+    \item Phân quyền quản trị theo chức vụ (cột \code{chuc\_vu} đã có sẵn), để nhân viên chỉ làm được đúng phần việc của mình.
+    \item Triển khai lên hosting thật với HTTPS, sao lưu cơ sở dữ liệu định kỳ và kiểm thử với nhiều người dùng cùng lúc.
+\end{itemize}
+
+\subsection{Mở rộng chức năng nghiệp vụ}
+
+Những chức năng này đi thẳng vào điểm mà một trang đồ cũ cần nhất, là làm người mua tin vào món hàng:
+
+\begin{itemize}
+    \item \textbf{Phiếu kiểm định tình trạng máy:} mỗi sản phẩm kèm bảng kiểm tra chi tiết (pin, màn hình, camera, ngoại hình...) thay cho một nhãn tình trạng chung.
+    \item \textbf{Mã giảm giá và khuyến mãi:} cột \code{discount} của bảng \code{orders} đã có sẵn, cần thêm phần quản lý mã ở trang quản trị.
+    \item \textbf{Kết nối đơn vị vận chuyển} để tính phí ship theo địa chỉ và theo dõi hành trình đơn hàng.
+    \item \textbf{Đánh giá đáng tin hơn:} chỉ cho người đã nhận hàng đánh giá, dựa vào cột \code{order\_id} trong bảng \code{product\_reviews}.
+    \item \textbf{Hỗ trợ khách hàng:} so sánh sản phẩm, gợi ý sản phẩm tương tự, khung chat hỗ trợ trực tuyến.
+    \item \textbf{Báo cáo cho quản trị:} xuất thống kê ra Excel hoặc PDF, và dùng thư viện biểu đồ khi cần biểu đồ phức tạp hơn.
+\end{itemize}
+
+\subsection{Hướng phát triển dài hạn}
+
+Cơ sở dữ liệu hiện đã có cột \code{seller\_id} ở bảng \code{products}, nên về lâu dài TheSecond có thể mở rộng từ cửa hàng của một chủ thành sàn nhiều người bán. Khi đó cần thêm giao diện đăng bán cho người bán, quy trình duyệt tin và duyệt sản phẩm trước khi hiển thị, cùng cơ chế đối soát tiền giữa sàn và người bán.
+
+Ngoài ra, nhóm có thể xem xét các hướng như thu cũ đổi mới, ứng dụng di động, và chuyển mã nguồn sang một framework có cấu trúc rõ ràng (ví dụ Laravel) khi hệ thống lớn dần và cần nhiều người cùng bảo trì.
+
+\section{Lời kết}
+
+Đồ án chưa phải một sản phẩm hoàn chỉnh để đưa vào kinh doanh ngay, nhưng đã đạt mục tiêu quan trọng nhất của nhóm: làm ra một trang web bán hàng chạy được, có cơ sở dữ liệu thiết kế cẩn thận và có những lớp bảo vệ cơ bản cho dữ liệu của người dùng. Nhóm hy vọng những phần còn thiếu sẽ có cơ hội được hoàn thiện trong tương lai. Nhóm xin chân thành cảm ơn thầy Trần Anh Quân đã hướng dẫn và góp ý trong suốt quá trình thực hiện.
